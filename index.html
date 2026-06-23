@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohini's Beauty Salon & Spa – Uttarpara</title>
+  <meta name="description" content="Luxury ladies' beauty salon and spa in Uttarpara, West Bengal. Book facials, bridal makeup, Korean hair spa, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #111;
+      color: #e8e0cc;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── TOKEN SYSTEM ─── */
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #e8cc6a;
+      --gold-dark: #a8891e;
+      --black: #0a0a0a;
+      --dark: #111111;
+      --dark2: #1a1a1a;
+      --dark3: #222222;
+      --cream: #e8e0cc;
+      --cream-dim: #b8a98a;
+      --border: rgba(212,175,55,0.25);
+      --border-strong: rgba(212,175,55,0.5);
+    }
+
+    /* ─── TYPOGRAPHY ─── */
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; }
+    .serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    /* ─── UTILITIES ─── */
+    .gold { color: var(--gold); }
+    .text-center { text-align: center; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 90px 0; }
+    .section-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+    .section-sub {
+      color: var(--cream-dim);
+      font-size: 0.95rem;
+      max-width: 520px;
+    }
+    .divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 20px 0 40px;
+    }
+    .divider.center { margin-left: auto; margin-right: auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); width: 120px; }
+
+    /* ─── GOLD BUTTON ─── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #000;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn:hover::before { opacity: 1; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,175,55,0.4); }
+    .btn span { position: relative; z-index: 1; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 13px 32px;
+    }
+    .btn-outline::before { background: var(--gold); }
+    .btn-outline:hover { color: #000; }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 24px;
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(10,10,10,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo { text-decoration: none; }
+    .nav-logo-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      line-height: 1;
+    }
+    .nav-logo-sub {
+      font-size: 0.55rem;
+      letter-spacing: 0.25em;
+      color: var(--cream-dim);
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-book { padding: 10px 22px; font-size: 0.7rem; }
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 1.5px;
+      background: var(--gold);
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 72px; left: 0; right: 0;
+      background: rgba(10,10,10,0.98);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px 30px;
+      z-index: 999;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block;
+      padding: 12px 0;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu .btn { margin-top: 16px; width: 100%; justify-content: center; }
+
+    /* ─── HERO ─── */
+    #home {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--black);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(212,175,55,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(212,175,55,0.05) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(212,175,55,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,175,55,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative; z-index: 3;
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .hero-text { padding-top: 100px; }
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block; width: 40px; height: 1px;
+      background: var(--gold);
+    }
+    .hero-h1 {
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .hero-h1 .script {
+      display: block;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 0.7em;
+    }
+    .hero-tagline {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin: 20px 0 32px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-desc {
+      font-size: 0.9rem;
+      color: var(--cream-dim);
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-badge {
+      position: absolute; right: 0; bottom: 0;
+      width: 340px; height: 340px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .hero-badge-ring {
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      animation: slow-spin 30s linear infinite;
+    }
+    .hero-badge-ring::before {
+      content: '';
+      position: absolute; inset: -15px;
+      border-radius: 50%;
+      border: 1px dashed rgba(212,175,55,0.15);
+    }
+    .hero-badge-ring::after {
+      content: '✦';
+      position: absolute; top: -6px; left: 50%;
+      transform: translateX(-50%);
+      color: var(--gold);
+      font-size: 10px;
+    }
+    @keyframes slow-spin {
+      to { transform: rotate(360deg); }
+    }
+    .hero-badge-inner {
+      text-align: center;
+      animation: slow-spin 30s linear infinite reverse;
+    }
+    .hero-badge-icon { font-size: 3rem; margin-bottom: 8px; }
+    .hero-badge-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .hero-badge-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-top: 4px;
+    }
+    .hero-hours {
+      margin-top: 20px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.78rem;
+      color: var(--cream-dim);
+    }
+    .hero-hours .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    /* ─── HERO BACKGROUND PORTRAIT IMAGE ─── */
+    .hero-bg-image {
+      position: absolute;
+      right: 3%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38%;
+      max-width: 420px;
+      min-width: 260px;
+      height: 90%;
+      max-height: 780px;
+      object-fit: contain;
+      object-position: center top;
+      opacity: 0.20;
+      pointer-events: none;
+      z-index: 1;
+      /* Gold-tint blend: sepia warms to amber, hue-rotate shifts toward gold, saturate punches it */
+      filter: sepia(0.6) hue-rotate(5deg) saturate(1.6) brightness(0.75) contrast(1.05);
+      mix-blend-mode: luminosity;
+      /* Soft vignette fade on edges so it dissolves into the dark background */
+      -webkit-mask-image:
+        radial-gradient(ellipse 85% 90% at 60% 50%, black 40%, transparent 100%);
+      mask-image:
+        radial-gradient(ellipse 85% 90% at 60% 50%, black 40%, transparent 100%);
+    }
+    /* Subtle gold glow behind the image */
+    .hero-bg-image-glow {
+      position: absolute;
+      right: 3%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38%;
+      max-width: 420px;
+      min-width: 260px;
+      height: 90%;
+      max-height: 780px;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(ellipse 70% 80% at 60% 50%, rgba(212,175,55,0.07) 0%, transparent 75%);
+    }
+    @media (max-width: 900px) {
+      .hero-bg-image {
+        width: 50%;
+        right: -5%;
+        opacity: 0.10;
+        filter: sepia(0.6) hue-rotate(5deg) saturate(1.4) brightness(0.6) contrast(1.0);
+      }
+      .hero-bg-image-glow { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hero-bg-image { display: none; }
+      .hero-bg-image-glow { display: none; }
+    }
+
+    /* ─── MARQUEE STRIP ─── */
+    .marquee-strip {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      padding: 14px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 0;
+      animation: marquee 25s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 24px;
+      padding: 0 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #000;
+    }
+    .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(0,0,0,0.4); }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--dark2); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 50px;
+    }
+    .service-card {
+      background: var(--dark2);
+      padding: 40px 32px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.3s;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+    .service-card:hover { background: #1f1f1f; }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { font-size: 2.2rem; margin-bottom: 20px; }
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .service-desc {
+      font-size: 0.8rem;
+      color: var(--cream-dim);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .service-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .service-price span {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      color: var(--cream-dim);
+      margin-left: 4px;
+      font-weight: 300;
+    }
+    .service-book {
+      position: absolute; bottom: 28px; right: 28px;
+      width: 38px; height: 38px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .service-card:hover .service-book {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+
+    /* ─── PACKAGES ─── */
+    #packages { background: var(--dark); }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 50px;
+    }
+    .package-card {
+      border: 1px solid var(--border);
+      padding: 40px 32px;
+      position: relative;
+      background: var(--dark2);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .package-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+    }
+    .package-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(160deg, #1a1a1a 0%, #201a05 100%);
+    }
+    .package-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--gold);
+      color: #000;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 5px 18px;
+    }
+    .package-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .package-items {
+      list-style: none;
+      margin: 20px 0;
+    }
+    .package-items li {
+      font-size: 0.82rem;
+      color: var(--cream-dim);
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .package-items li::before { content: '✦'; color: var(--gold); font-size: 0.55rem; }
+    .package-pricing { margin-top: 24px; }
+    .package-original {
+      font-size: 0.82rem;
+      color: var(--cream-dim);
+      text-decoration: line-through;
+    }
+    .package-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      font-weight: 700;
+      line-height: 1;
+      margin: 4px 0;
+    }
+    .package-save {
+      display: inline-block;
+      background: rgba(212,175,55,0.12);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      letter-spacing: 0.1em;
+    }
+    .package-cta { display: block; margin-top: 28px; text-align: center; }
+
+    /* ─── BOOKING ─── */
+    #booking { background: var(--dark2); }
+    .booking-wrap {
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 60px; align-items: start;
+      margin-top: 50px;
+    }
+    .booking-info h3 {
+      font-size: 1.4rem; color: #fff; margin-bottom: 20px;
+    }
+    .booking-info p { font-size: 0.85rem; color: var(--cream-dim); margin-bottom: 32px; }
+    .info-items { display: flex; flex-direction: column; gap: 18px; }
+    .info-item {
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .info-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .info-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
+    .info-val { font-size: 0.88rem; color: var(--cream-dim); margin-top: 2px; }
+    .booking-form {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      padding: 44px 40px;
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: #fff;
+      margin-bottom: 8px;
+    }
+    .form-sub { font-size: 0.8rem; color: var(--cream-dim); margin-bottom: 32px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-group { margin-bottom: 20px; }
+    label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .optional { color: var(--cream-dim); font-weight: 300; text-transform: none; letter-spacing: 0; font-size: 0.68rem; }
+    input, select, textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 300;
+      padding: 13px 16px;
+      outline: none;
+      transition: border-color 0.3s, background 0.3s;
+      -webkit-appearance: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      background: rgba(212,175,55,0.04);
+    }
+    select option { background: #1a1a1a; color: #fff; }
+    textarea { resize: vertical; min-height: 90px; }
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-submit { margin-top: 8px; }
+    .form-submit .btn { width: 100%; justify-content: center; padding: 16px; }
+    .form-note {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--cream-dim);
+      margin-top: 12px;
+    }
+    /* Success */
+    #success-msg {
+      display: none;
+      background: linear-gradient(135deg, rgba(212,175,55,0.12), rgba(212,175,55,0.05));
+      border: 1px solid var(--gold);
+      padding: 32px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    #success-msg h3 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.4rem; margin-bottom: 10px; }
+    #success-msg p { font-size: 0.88rem; color: var(--cream-dim); }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--dark); }
+    .about-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center;
+    }
+    .about-visual {
+      position: relative;
+      aspect-ratio: 3/4; max-height: 520px;
+    }
+    .about-img-box {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, #1a1a1a, #0d0d0d);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 12px;
+    }
+    .about-monogram {
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: var(--gold);
+      opacity: 0.15;
+      line-height: 1;
+    }
+    .about-badge-float {
+      position: absolute; bottom: -20px; right: -20px;
+      background: var(--gold);
+      color: #000;
+      padding: 20px 24px;
+      text-align: center;
+    }
+    .about-badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .about-badge-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; }
+    .about-text h2 { margin-bottom: 8px; }
+    .about-text p { font-size: 0.9rem; color: var(--cream-dim); margin-bottom: 18px; }
+    .about-values {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      margin: 30px 0;
+    }
+    .about-value {
+      border-left: 2px solid var(--gold);
+      padding: 10px 16px;
+    }
+    .about-value-title { font-size: 0.85rem; color: #fff; font-weight: 600; margin-bottom: 4px; }
+    .about-value-desc { font-size: 0.78rem; color: var(--cream-dim); }
+
+    /* ─── GALLERY ─── */
+    #gallery { background: var(--dark2); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 200px);
+      gap: 8px;
+      margin-top: 50px;
+    }
+    .gallery-grid .g-item:first-child { grid-column: span 2; grid-row: span 2; }
+    .g-item {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 8px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .g-item:hover { transform: scale(1.02); z-index: 2; }
+    .g-item::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,0.6) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .g-item:hover::after { opacity: 1; }
+    .g-icon { font-size: 2.5rem; opacity: 0.3; }
+    .g-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+    .g-item:first-child .g-icon { font-size: 4rem; }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--dark); }
+    .contact-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    }
+    .contact-map {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      min-height: 320px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 12px;
+      padding: 40px;
+    }
+    .contact-map-icon { font-size: 3rem; color: var(--gold); opacity: 0.5; }
+    .contact-map p { font-size: 0.85rem; color: var(--cream-dim); text-align: center; }
+    .contact-map a {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.78rem;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      margin-top: 8px;
+    }
+    .contact-details h3 { font-size: 1.5rem; color: #fff; margin-bottom: 8px; }
+    .contact-details .section-sub { margin-bottom: 36px; }
+    .contact-list { list-style: none; display: flex; flex-direction: column; gap: 22px; }
+    .contact-list li { display: flex; gap: 16px; align-items: flex-start; }
+    .c-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--gold);
+    }
+    .c-label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .c-val { font-size: 0.88rem; color: var(--cream-dim); }
+    .c-val a { color: var(--cream-dim); text-decoration: none; }
+    .c-val a:hover { color: var(--gold); }
+    .social-strip {
+      display: flex; gap: 12px; margin-top: 36px;
+    }
+    .social-btn {
+      width: 42px; height: 42px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cream-dim);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,0.08); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 50px 24px 30px;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 50px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-brand .nav-logo-main { font-size: 1.6rem; }
+    .footer-brand p { font-size: 0.8rem; color: var(--cream-dim); margin-top: 16px; line-height: 1.8; max-width: 280px; }
+    .footer-col h4 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      font-size: 0.82rem;
+      color: var(--cream-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 24px;
+      font-size: 0.72rem;
+      color: var(--cream-dim);
+    }
+    .footer-bottom span { color: var(--gold); }
+
+    /* ─── WHATSAPP FLOAT ─── */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      width: 56px; height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      font-size: 1.6rem;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.6); }
+    .wa-pulse {
+      position: absolute; inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(37,211,102,0.4);
+      animation: wa-ping 2s infinite;
+    }
+    @keyframes wa-ping { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up:nth-child(2) { transition-delay: 0.1s; }
+    .fade-up:nth-child(3) { transition-delay: 0.2s; }
+    .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-badge { display: none; }
+      .hero-text { padding-top: 120px; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .packages-grid { grid-template-columns: 1fr; max-width: 480px; margin-left: auto; margin-right: auto; }
+      .booking-wrap { grid-template-columns: 1fr; }
+      .about-wrap { grid-template-columns: 1fr; }
+      .about-visual { max-height: 300px; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: span 2; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+      .gallery-grid .g-item:first-child { grid-column: span 2; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-book { display: none; }
+      .hamburger { display: flex; }
+      .section { padding: 60px 0; }
+      .services-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .booking-form { padding: 28px 24px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: span 1; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .about-values { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     NAVBAR
+══════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-main">MOHINI'S</div>
+      <div class="nav-logo-sub">Beauty Salon &amp; Spa</div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#booking" class="btn nav-book"><span>Book Now</span></a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#packages" onclick="closeMenu()">Packages</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#gallery" onclick="closeMenu()">Gallery</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="#booking" class="btn" onclick="closeMenu()"><span>Book an Appointment</span></a>
+</div>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- ── Decorative portrait watermark ── -->
+  <div class="hero-bg-image-glow" aria-hidden="true"></div>
+  <img
+    src="images/image1.jpeg"
+    alt=""
+    class="hero-bg-image"
+    aria-hidden="true"
+    draggable="false"
+  />
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Est. in Uttarpara, West Bengal</div>
+      <h1 class="hero-h1">
+        <span class="script">Mohini's</span>
+        Beauty Salon<br />&amp; Spa
+      </h1>
+      <div class="hero-tagline">RELAX &nbsp;·&nbsp; REJUVENATE &nbsp;·&nbsp; RENEW</div>
+      <p class="hero-desc">
+        Where every woman deserves to feel like royalty. Experience the finest beauty treatments, 
+        delivered with warmth, precision, and an unwavering commitment to your glow.
+      </p>
+      <div class="hero-ctas">
+        <a href="#booking" class="btn"><span>✦ Book Appointment</span></a>
+        <a href="#services" class="btn btn-outline"><span>View Services</span></a>
+      </div>
+      <div class="hero-hours">
+        <div class="dot"></div>
+        Open Every Day &nbsp;|&nbsp; 9:00 AM – 9:00 PM
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-ring">
+        <div class="hero-badge-inner">
+          <div class="hero-badge-icon">✦</div>
+          <div class="hero-badge-text">LUXURY<br/>BEAUTY</div>
+          <div class="hero-badge-sub">Uttarpara, West Bengal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     MARQUEE
+══════════════════════════════════ -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marquee-track">
+    <div class="marquee-item">Facial Treatments <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Bridal Makeup <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Korean Hair Spa <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Manicure &amp; Pedicure <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Premium Packages <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Free Cancellation <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Open All Days <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Facial Treatments <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Bridal Makeup <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Korean Hair Spa <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Manicure &amp; Pedicure <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Premium Packages <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Free Cancellation <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Open All Days <div class="marquee-dot"></div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SERVICES
+══════════════════════════════════ -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Our Services</h2>
+      <div class="divider center"></div>
+      <p class="section-sub" style="margin:0 auto;">
+        Every treatment crafted with care, using premium products for results that speak for themselves.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card fade-up">
+        <div class="service-icon">✂️</div>
+        <div class="service-name">Haircut</div>
+        <div class="service-desc">Precision cuts tailored to your face shape and lifestyle. Walk in and leave transformed.</div>
+        <div class="service-price">₹500 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Facial</div>
+        <div class="service-desc">Deeply nourishing facials that cleanse, exfoliate, and restore your natural radiance.</div>
+        <div class="service-price">₹1,200 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">💅</div>
+        <div class="service-name">Manicure</div>
+        <div class="service-desc">Pamper your hands with our luxurious manicure — nail shaping, cuticle care, and polish.</div>
+        <div class="service-price">₹800 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">🦶</div>
+        <div class="service-name">Pedicure</div>
+        <div class="service-desc">A full foot-care ritual: soaking, exfoliation, massage, and polished nails to complete the look.</div>
+        <div class="service-price">₹900 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">👰</div>
+        <div class="service-name">Bridal Makeup</div>
+        <div class="service-desc">Your wedding day, perfected. Stunning, long-lasting bridal looks by expert artists.</div>
+        <div class="service-price">₹3,000 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">🌸</div>
+        <div class="service-name">Korean Hair Spa</div>
+        <div class="service-desc">K-beauty inspired deep conditioning treatment for silky, healthy, frizz-free hair.</div>
+        <div class="service-price">₹1,500 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PACKAGES
+══════════════════════════════════ -->
+<section id="packages" class="section">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">Better Value</div>
+      <h2 class="section-title">Combo Packages</h2>
+      <div class="divider center"></div>
+      <p class="section-sub" style="margin:0 auto;">
+        Treat yourself more for less. Handpicked bundles designed for the full Mohini's experience.
+      </p>
+    </div>
+
+    <div class="packages-grid">
+
+      <div class="package-card fade-up">
+        <div class="package-name">Gold Package</div>
+        <ul class="package-items">
+          <li>Facial</li>
+          <li>Manicure</li>
+          <li>Pedicure</li>
+        </ul>
+        <div class="package-pricing">
+          <div class="package-original">₹2,900 (actual value)</div>
+          <div class="package-price">₹2,500</div>
+          <div class="package-save">Save ₹400</div>
+        </div>
+        <a href="#booking" class="btn package-cta"><span>Book Package</span></a>
+      </div>
+
+      <div class="package-card featured fade-up">
+        <div class="package-badge">Most Popular</div>
+        <div class="package-name">Bridal Special</div>
+        <ul class="package-items">
+          <li>Bridal Makeup</li>
+          <li>Korean Hair Spa</li>
+        </ul>
+        <div class="package-pricing">
+          <div class="package-original">₹4,500 (actual value)</div>
+          <div class="package-price">₹4,000</div>
+          <div class="package-save">Save ₹500</div>
+        </div>
+        <a href="#booking" class="btn package-cta"><span>Book Package</span></a>
+      </div>
+
+      <div class="package-card fade-up">
+        <div class="package-name">Premium Glow</div>
+        <ul class="package-items">
+          <li>Haircut</li>
+          <li>Facial</li>
+          <li>Korean Hair Spa</li>
+        </ul>
+        <div class="package-pricing">
+          <div class="package-original">₹3,200 (actual value)</div>
+          <div class="package-price">₹2,800</div>
+          <div class="package-save">Save ₹400</div>
+        </div>
+        <a href="#booking" class="btn package-cta"><span>Book Package</span></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     BOOKING
+══════════════════════════════════ -->
+<section id="booking" class="section">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">Reserve Your Spot</div>
+      <h2 class="section-title">Book an Appointment</h2>
+      <div class="divider center"></div>
+    </div>
+
+    <div class="booking-wrap">
+
+      <div class="booking-info">
+        <h3>Ready to be pampered?</h3>
+        <p>Fill in the form and we'll confirm your slot shortly. No payment required at booking — just show up and let us take care of the rest.</p>
+        <div class="info-items">
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-label">Location</div>
+              <div class="info-val">Uttarpara, West Bengal</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🕘</div>
+            <div>
+              <div class="info-label">Working Hours</div>
+              <div class="info-val">9:00 AM – 9:00 PM, All Days</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-label">Call or WhatsApp</div>
+              <div class="info-val">9836055092 / 7439000390</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">✦</div>
+            <div>
+              <div class="info-label">Cancellation</div>
+              <div class="info-val">Free cancellation, no questions asked</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-form">
+        <div class="form-title">Your Appointment Details</div>
+        <div class="form-sub">All fields marked * are required</div>
+
+        <form id="bookingForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Full Name *</label>
+              <input type="text" id="fname" name="fname" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="10-digit number" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span class="optional">(optional)</span></label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="service">Select Service *</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>— Choose a service or package —</option>
+              <optgroup label="Individual Services">
+                <option value="Haircut – ₹500">Haircut – ₹500</option>
+                <option value="Facial – ₹1,200">Facial – ₹1,200</option>
+                <option value="Manicure – ₹800">Manicure – ₹800</option>
+                <option value="Pedicure – ₹900">Pedicure – ₹900</option>
+                <option value="Bridal Makeup – ₹3,000">Bridal Makeup – ₹3,000</option>
+                <option value="Korean Hair Spa – ₹1,500">Korean Hair Spa – ₹1,500</option>
+              </optgroup>
+              <optgroup label="Combo Packages">
+                <option value="Gold Package (Facial + Manicure + Pedicure) – ₹2,500">Gold Package – ₹2,500</option>
+                <option value="Bridal Special (Bridal Makeup + Korean Hair Spa) – ₹4,000">Bridal Special – ₹4,000</option>
+                <option value="Premium Glow (Haircut + Facial + Korean Hair Spa) – ₹2,800">Premium Glow – ₹2,800</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Preferred Date *</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+            <div class="form-group">
+              <label for="time">Preferred Time *</label>
+              <select id="time" name="time" required>
+                <option value="" disabled selected>— Choose time —</option>
+                <option value="10:00 AM">10:00 AM</option>
+                <option value="11:00 AM">11:00 AM</option>
+                <option value="12:00 PM">12:00 PM</option>
+                <option value="1:00 PM">1:00 PM</option>
+                <option value="2:00 PM">2:00 PM</option>
+                <option value="3:00 PM">3:00 PM</option>
+                <option value="4:00 PM">4:00 PM</option>
+                <option value="5:00 PM">5:00 PM</option>
+                <option value="6:00 PM">6:00 PM</option>
+                <option value="7:00 PM">7:00 PM</option>
+                <option value="8:00 PM">8:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="note">Special Requests <span class="optional">(optional)</span></label>
+            <textarea id="note" name="note" placeholder="Any special requests, allergies, or preferences…"></textarea>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn"><span id="btn-label">✦ Confirm My Appointment</span></button>
+          </div>
+          <div class="form-note">No payment required. Free cancellation anytime.</div>
+        </form>
+
+        <div id="success-msg">
+          <h3>✦ Appointment Requested!</h3>
+          <p id="success-details"></p>
+          <p style="margin-top:10px;">We'll confirm your slot via phone shortly. Thank you for choosing Mohini's!</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     ABOUT
+══════════════════════════════════ -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-wrap">
+
+      <div class="about-visual fade-up">
+        <div class="about-img-box">
+          <div class="about-monogram">M</div>
+          <div style="text-align:center; padding: 0 20px;">
+            <div class="section-label">Est. in Uttarpara</div>
+            <div style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--gold); margin-top:8px;">Mohini's Beauty Salon &amp; Spa</div>
+          </div>
+        </div>
+        <div class="about-badge-float">
+          <div class="about-badge-num">6+</div>
+          <div class="about-badge-label">Expert Services</div>
+        </div>
+      </div>
+
+      <div class="about-text fade-up">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">Where Beauty Meets<br /><em class="gold">Dedication</em></h2>
+        <div class="divider"></div>
+        <p>
+          Mohini's Beauty Salon &amp; Spa was born from a simple belief: every woman deserves to feel
+          beautiful, confident, and completely at ease. We created a space in the heart of Uttarpara
+          where luxury is accessible, expertise is non-negotiable, and every visit feels like a retreat.
+        </p>
+        <p>
+          From everyday haircuts to show-stopping bridal transformations, our skilled artists bring
+          the latest techniques and genuine care to every appointment — open every day, 9 AM to 9 PM,
+          because your schedule matters.
+        </p>
+        <div class="about-values">
+          <div class="about-value">
+            <div class="about-value-title">Expert Hands</div>
+            <div class="about-value-desc">Trained professionals who stay current with the latest beauty trends.</div>
+          </div>
+          <div class="about-value">
+            <div class="about-value-title">Premium Products</div>
+            <div class="about-value-desc">Only the finest, skin-safe products make the cut at Mohini's.</div>
+          </div>
+          <div class="about-value">
+            <div class="about-value-title">Your Comfort</div>
+            <div class="about-value-desc">A warm, welcoming environment crafted for total relaxation.</div>
+          </div>
+          <div class="about-value">
+            <div class="about-value-title">Always Open</div>
+            <div class="about-value-desc">Seven days a week, morning to evening — on your time.</div>
+          </div>
+        </div>
+        <a href="#booking" class="btn"><span>✦ Book Your Visit</span></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     GALLERY
+══════════════════════════════════ -->
+<section id="gallery" class="section">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">Visual Diary</div>
+      <h2 class="section-title">Our Gallery</h2>
+      <div class="divider center"></div>
+      <p class="section-sub" style="margin:0 auto;">A glimpse into the world of Mohini's — the ambiance, the art, and the transformations.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item fade-up">
+        <div class="g-icon">✨</div>
+        <div class="g-label">Bridal Work</div>
+      </div>
+      <div class="g-item fade-up">
+        <div class="g-icon">💄</div>
+        <div class="g-label">Makeup</div>
+      </div>
+      <div class="g-item fade-up">
+        <div class="g-icon">💅</div>
+        <div class="g-label">Nail Art</div>
+      </div>
+      <div class="g-item fade-up">
+        <div class="g-icon">🌸</div>
+        <div class="g-label">Hair Spa</div>
+      </div>
+      <div class="g-item fade-up">
+        <div class="g-icon">✂️</div>
+        <div class="g-label">Styling</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:36px;">
+      <a href="https://www.instagram.com/" target="_blank" class="btn btn-outline"><span>📸 Follow on Instagram</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CONTACT
+══════════════════════════════════ -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Find Us</h2>
+      <div class="divider center"></div>
+    </div>
+
+    <div class="contact-wrap" style="margin-top:50px;">
+
+      <div class="contact-map">
+        <div class="contact-map-icon">📍</div>
+        <p><strong style="color:#fff;">Mohini's Beauty Salon &amp; Spa</strong><br />Uttarpara, West Bengal, India</p>
+        <a href="https://maps.google.com/?q=Uttarpara+West+Bengal" target="_blank">Open in Google Maps →</a>
+      </div>
+
+      <div class="contact-details">
+        <h3>Contact Information</h3>
+        <p class="section-sub">Reach out any day between 9 AM and 9 PM. We'd love to hear from you.</p>
+        <ul class="contact-list">
+          <li>
+            <div class="c-icon">📞</div>
+            <div>
+              <div class="c-label">Phone / WhatsApp</div>
+              <div class="c-val">
+                <a href="tel:9836055092">9836055092</a> &nbsp;/&nbsp;
+                <a href="tel:7439000390">7439000390</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="c-icon">📍</div>
+            <div>
+              <div class="c-label">Location</div>
+              <div class="c-val">Uttarpara, West Bengal, India</div>
+            </div>
+          </li>
+          <li>
+            <div class="c-icon">🕘</div>
+            <div>
+              <div class="c-label">Working Hours</div>
+              <div class="c-val">9:00 AM – 9:00 PM, Open All Days</div>
+            </div>
+          </li>
+        </ul>
+        <div class="social-strip">
+          <a href="https://www.instagram.com/" target="_blank" class="social-btn" title="Instagram">📸</a>
+          <a href="https://www.facebook.com/" target="_blank" class="social-btn" title="Facebook">👥</a>
+          <a href="https://www.youtube.com/" target="_blank" class="social-btn" title="YouTube">▶️</a>
+          <a href="https://wa.me/919836055092" target="_blank" class="social-btn" title="WhatsApp">💬</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo-main">MOHINI'S</div>
+      <div class="nav-logo-sub" style="margin-top:4px;">Beauty Salon &amp; Spa</div>
+      <p>A luxury ladies' beauty salon and spa in the heart of Uttarpara, West Bengal — dedicated to making every woman feel radiant, refreshed, and renewed.</p>
+      <div class="social-strip" style="margin-top:20px;">
+        <a href="https://www.instagram.com/" target="_blank" class="social-btn" title="Instagram">📸</a>
+        <a href="https://www.facebook.com/" target="_blank" class="social-btn" title="Facebook">👥</a>
+        <a href="https://www.youtube.com/" target="_blank" class="social-btn" title="YouTube">▶️</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#booking">Book Appointment</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:9836055092">📞 9836055092</a></li>
+        <li><a href="tel:7439000390">📞 7439000390</a></li>
+        <li><a href="https://wa.me/919836055092">💬 WhatsApp Us</a></li>
+        <li><a href="#">📍 Uttarpara, West Bengal</a></li>
+        <li><a href="#">🕘 9:00 AM – 9:00 PM</a></li>
+        <li><a href="#">📅 Open All Days</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>© 2025 <span>Mohini's Beauty Salon &amp; Spa</span>. All Rights Reserved.</div>
+    <div>Made with <span>✦</span> for beauty</div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════
+     WHATSAPP FLOAT
+══════════════════════════════════ -->
+<a href="https://wa.me/919836055092?text=Hi!%20I%20would%20like%20to%20book%20an%20appointment%20at%20Mohini's%20Beauty%20Salon%20%26%20Spa."
+   target="_blank" class="wa-float" title="Chat on WhatsApp">
+  <div class="wa-pulse"></div>
+  💬
+</a>
+
+<!-- ══════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════ -->
+<script>
+  /* ─── NAVBAR SCROLL ─── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  /* ─── MOBILE MENU ─── */
+  function toggleMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+  }
+
+  /* ─── DATE MINIMUM (today) ─── */
+  const dateInput = document.getElementById('date');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('min', today);
+
+  /* ─── FADE-UP ANIMATION ─── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  /* ─── BOOKING FORM SUBMIT ─── */
+  const form = document.getElementById('bookingForm');
+  const successMsg = document.getElementById('success-msg');
+  const successDetails = document.getElementById('success-details');
+  const btnLabel = document.getElementById('btn-label');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    /* Basic validation */
+    const fname   = document.getElementById('fname').value.trim();
+    const phone   = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    const date    = document.getElementById('date').value;
+    const time    = document.getElementById('time').value;
+
+    if (!fname || !phone || !service || !date || !time) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      alert('Please enter a valid 10-digit Indian mobile number.');
+      return;
+    }
+
+    btnLabel.textContent = '⏳ Submitting…';
+
+    const email = document.getElementById('email').value.trim();
+    const note  = document.getElementById('note').value.trim();
+    const formattedDate = new Date(date).toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+    /* ── Email via FormSubmit.co ── */
+    const formData = new FormData();
+    formData.append('Name', fname);
+    formData.append('Phone', phone);
+    formData.append('Email', email || 'Not provided');
+    formData.append('Service', service);
+    formData.append('Date', formattedDate);
+    formData.append('Time', time);
+    formData.append('Special Requests', note || 'None');
+    formData.append('_subject', `New Booking from ${fname} – Mohini's Salon`);
+    formData.append('_captcha', 'false');
+    formData.append('_template', 'table');
+
+    /* ── Google Sheets Integration ── */
+    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxS_EKj6DO5a2LwMKth2mklEzAz4gCy--jzSKIRyqtFxyC8_l0XyAXrhpCYR0q3gQidjw/exec';
+
+    let submitted = false;
+
+    /* Send to Email (FormSubmit) */
+    try {
+      const res = await fetch('https://formsubmit.co/arnabrupam2001@gmail.com', {
+        method: 'POST',
+        body: formData
+      });
+      if (res.ok) submitted = true;
+    } catch (_) {}
+
+    /* Send to Google Sheets */
+    try {
+      await fetch(GOOGLE_SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          fname, 
+          phone, 
+          email: email || 'Not provided', 
+          service, 
+          date: formattedDate, 
+          time, 
+          note: note || 'None' 
+        })
+      });
+      submitted = true;
+    } catch (_) {}
+
+    /* Show success message */
+    successDetails.textContent = `Thank you, ${fname}! Your appointment for ${service} on ${formattedDate} at ${time} has been received.`;
+    form.style.display = 'none';
+    successMsg.style.display = 'block';
+
+    /* Save to localStorage as backup */
+    const bookings = JSON.parse(localStorage.getItem('mohini_bookings') || '[]');
+    bookings.push({ fname, phone, email, service, date, time, note, submittedAt: new Date().toISOString() });
+    localStorage.setItem('mohini_bookings', JSON.stringify(bookings));
+
+    btnLabel.textContent = '✦ Confirm My Appointment';
+  });
+</script>
+
+</body>
+</html>
