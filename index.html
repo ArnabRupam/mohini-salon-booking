@@ -638,6 +638,90 @@
     #success-msg h3 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.4rem; margin-bottom: 10px; }
     #success-msg p { font-size: 0.88rem; color: var(--cream-dim); }
 
+    /* ── NEW SERVICE CHECKBOXES ── */
+    .service-checkbox-group {
+      border: 1px solid var(--border);
+      padding: 18px 16px 8px 16px;
+      background: rgba(255,255,255,0.02);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .service-checkbox-group:focus-within {
+      border-color: var(--gold);
+      background: rgba(212,175,55,0.04);
+    }
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 16px;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+    .checkbox-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .checkbox-item input[type="checkbox"]:checked {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+    .checkbox-item input[type="checkbox"]:checked::after {
+      content: "✓";
+      font-size: 14px;
+      color: #000;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .checkbox-item input[type="checkbox"]:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 2px rgba(212,175,55,0.2);
+    }
+    .checkbox-item label {
+      display: inline-block;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      color: var(--cream-dim);
+      font-weight: 300;
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+    .checkbox-item label:hover { color: #fff; }
+    .checkbox-error {
+      color: #e74c3c;
+      font-size: 0.78rem;
+      margin-top: 8px;
+      display: none;
+    }
+    .checkbox-error.show { display: block; }
+    .date-error {
+      color: #e74c3c;
+      font-size: 0.78rem;
+      margin-top: 4px;
+      display: none;
+    }
+    .date-error.show { display: block; }
+
+    @media (max-width: 640px) {
+      .checkbox-grid { grid-template-columns: 1fr; }
+    }
+
     /* ─── ABOUT ─── */
     #about { background: var(--dark); }
     .about-wrap {
@@ -1194,30 +1278,57 @@
             <input type="email" id="email" name="email" placeholder="your@email.com" />
           </div>
 
+          <!-- ── MODIFICATION 1: Checkbox group instead of dropdown ── -->
           <div class="form-group">
-            <label for="service">Select Service *</label>
-            <select id="service" name="service" required>
-              <option value="" disabled selected>— Choose a service or package —</option>
-              <optgroup label="Individual Services">
-                <option value="Haircut – ₹500">Haircut – ₹500</option>
-                <option value="Facial – ₹1,200">Facial – ₹1,200</option>
-                <option value="Manicure – ₹800">Manicure – ₹800</option>
-                <option value="Pedicure – ₹900">Pedicure – ₹900</option>
-                <option value="Bridal Makeup – ₹3,000">Bridal Makeup – ₹3,000</option>
-                <option value="Korean Hair Spa – ₹1,500">Korean Hair Spa – ₹1,500</option>
-              </optgroup>
-              <optgroup label="Combo Packages">
-                <option value="Gold Package (Facial + Manicure + Pedicure) – ₹2,500">Gold Package – ₹2,500</option>
-                <option value="Bridal Special (Bridal Makeup + Korean Hair Spa) – ₹4,000">Bridal Special – ₹4,000</option>
-                <option value="Premium Glow (Haircut + Facial + Korean Hair Spa) – ₹2,800">Premium Glow – ₹2,800</option>
-              </optgroup>
-            </select>
+            <label>Select Services *</label>
+            <div class="service-checkbox-group">
+              <div class="checkbox-grid">
+                <div class="checkbox-item">
+                  <input type="checkbox" id="svc_haircut" value="Haircut – ₹500" />
+                  <label for="svc_haircut">Haircut – ₹500</label>
+                </div>
+                <div class="checkbox-item">
+                  <input type="checkbox" id="svc_facial" value="Facial – ₹1,200" />
+                  <label for="svc_facial">Facial – ₹1,200</label>
+                </div>
+                <div class="checkbox-item">
+                  <input type="checkbox" id="svc_manicure" value="Manicure – ₹800" />
+                  <label for="svc_manicure">Manicure – ₹800</label>
+                </div>
+                <div class="checkbox-item">
+                  <input type="checkbox" id="svc_pedicure" value="Pedicure – ₹900" />
+                  <label for="svc_pedicure">Pedicure – ₹900</label>
+                </div>
+                <div class="checkbox-item">
+                  <input type="checkbox" id="svc_bridal" value="Bridal Makeup – ₹3,000" />
+                  <label for="svc_bridal">Bridal Makeup – ₹3,000</label>
+                </div>
+                <div class="checkbox-item">
+                  <input type="checkbox" id="svc_hairspa" value="Korean Hair Spa – ₹1,500" />
+                  <label for="svc_hairspa">Korean Hair Spa – ₹1,500</label>
+                </div>
+                <div class="checkbox-item">
+                  <input type="checkbox" id="svc_gold" value="Gold Package (Facial + Manicure + Pedicure) – ₹2,500" />
+                  <label for="svc_gold">Gold Package – ₹2,500</label>
+                </div>
+                <div class="checkbox-item">
+                  <input type="checkbox" id="svc_bridal_special" value="Bridal Special (Bridal Makeup + Korean Hair Spa) – ₹4,000" />
+                  <label for="svc_bridal_special">Bridal Special – ₹4,000</label>
+                </div>
+                <div class="checkbox-item">
+                  <input type="checkbox" id="svc_premium_glow" value="Premium Glow (Haircut + Facial + Korean Hair Spa) – ₹2,800" />
+                  <label for="svc_premium_glow">Premium Glow – ₹2,800</label>
+                </div>
+              </div>
+              <div class="checkbox-error" id="checkboxError">Please select at least one service.</div>
+            </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label for="date">Preferred Date *</label>
               <input type="date" id="date" name="date" required />
+              <div class="date-error" id="dateError">Please select a future date. Same-day bookings are not allowed.</div>
             </div>
             <div class="form-group">
               <label for="time">Preferred Time *</label>
@@ -1494,10 +1605,38 @@
     document.getElementById('mobile-menu').classList.remove('open');
   }
 
-  /* ─── DATE MINIMUM (today) ─── */
+  /* ─── DATE: min = tomorrow, plus validation ─── */
   const dateInput = document.getElementById('date');
-  const today = new Date().toISOString().split('T')[0];
-  dateInput.setAttribute('min', today);
+  const dateError = document.getElementById('dateError');
+
+  // Set min to tomorrow
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const yyyy = tomorrow.getFullYear();
+  const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+  const dd = String(tomorrow.getDate()).padStart(2, '0');
+  const minDate = yyyy + '-' + mm + '-' + dd;
+  dateInput.setAttribute('min', minDate);
+
+  // Also set default value to tomorrow for convenience
+  dateInput.value = minDate;
+
+  // Additional validation on blur to catch manual typing
+  dateInput.addEventListener('blur', function() {
+    const val = this.value;
+    if (val) {
+      const selected = new Date(val);
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      if (selected <= today) {
+        dateError.classList.add('show');
+        this.style.borderColor = '#e74c3c';
+      } else {
+        dateError.classList.remove('show');
+        this.style.borderColor = '';
+      }
+    }
+  });
 
   /* ─── FADE-UP ANIMATION ─── */
   const observer = new IntersectionObserver((entries) => {
@@ -1515,18 +1654,46 @@
   const successMsg = document.getElementById('success-msg');
   const successDetails = document.getElementById('success-details');
   const btnLabel = document.getElementById('btn-label');
+  const checkboxError = document.getElementById('checkboxError');
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    /* Basic validation */
+    // ── 1. Validate checkboxes ──
+    const checkboxes = document.querySelectorAll('.checkbox-item input[type="checkbox"]');
+    const checked = Array.from(checkboxes).filter(cb => cb.checked);
+    if (checked.length === 0) {
+      checkboxError.classList.add('show');
+      // scroll to error
+      document.querySelector('.service-checkbox-group').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    } else {
+      checkboxError.classList.remove('show');
+    }
+
+    // ── 2. Validate date (future) ──
+    const dateVal = dateInput.value;
+    if (dateVal) {
+      const selected = new Date(dateVal);
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      if (selected <= today) {
+        dateError.classList.add('show');
+        dateInput.style.borderColor = '#e74c3c';
+        dateInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      } else {
+        dateError.classList.remove('show');
+        dateInput.style.borderColor = '';
+      }
+    }
+
+    /* Basic validation for other fields */
     const fname   = document.getElementById('fname').value.trim();
     const phone   = document.getElementById('phone').value.trim();
-    const service = document.getElementById('service').value;
-    const date    = document.getElementById('date').value;
     const time    = document.getElementById('time').value;
 
-    if (!fname || !phone || !service || !date || !time) {
+    if (!fname || !phone || !time) {
       alert('Please fill in all required fields.');
       return;
     }
@@ -1539,14 +1706,17 @@
 
     const email = document.getElementById('email').value.trim();
     const note  = document.getElementById('note').value.trim();
-    const formattedDate = new Date(date).toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+    const formattedDate = new Date(dateVal).toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+    // ── Build service string (comma-separated) ──
+    const serviceList = checked.map(cb => cb.value).join(', ');
 
     /* ── Email via FormSubmit.co ── */
     const formData = new FormData();
     formData.append('Name', fname);
     formData.append('Phone', phone);
     formData.append('Email', email || 'Not provided');
-    formData.append('Service', service);
+    formData.append('Service', serviceList);
     formData.append('Date', formattedDate);
     formData.append('Time', time);
     formData.append('Special Requests', note || 'None');
@@ -1578,7 +1748,7 @@
           fname, 
           phone, 
           email: email || 'Not provided', 
-          service, 
+          service: serviceList, 
           date: formattedDate, 
           time, 
           note: note || 'None' 
@@ -1588,13 +1758,13 @@
     } catch (_) {}
 
     /* Show success message */
-    successDetails.textContent = `Thank you, ${fname}! Your appointment for ${service} on ${formattedDate} at ${time} has been received.`;
+    successDetails.textContent = `Thank you, ${fname}! Your appointment for ${serviceList} on ${formattedDate} at ${time} has been received.`;
     form.style.display = 'none';
     successMsg.style.display = 'block';
 
     /* Save to localStorage as backup */
     const bookings = JSON.parse(localStorage.getItem('mohini_bookings') || '[]');
-    bookings.push({ fname, phone, email, service, date, time, note, submittedAt: new Date().toISOString() });
+    bookings.push({ fname, phone, email, service: serviceList, date: formattedDate, time, note, submittedAt: new Date().toISOString() });
     localStorage.setItem('mohini_bookings', JSON.stringify(bookings));
 
     btnLabel.textContent = '✦ Confirm My Appointment';
