@@ -1,6 +1,10 @@
 /* ─── RESET & BASE ─── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
+}
 body {
   background: #111;
   color: #e8e0cc;
@@ -191,7 +195,7 @@ nav.scrolled {
   transition: color 0.2s;
 }
 .mobile-menu a:hover { color: var(--gold); }
-.mobile-menu .btn { margin-top: 16px; width: 100%; justify-content: center; }
+.mobile-menu .btn { margin-top: 16px; width: 100%; justify-content: center; color: #000; }
 
 /* ─── HERO ─── */
 #home {
@@ -717,6 +721,7 @@ input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.25); }
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -732,7 +737,7 @@ input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.25); }
   font-size: 0.66rem;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .checkbox-filter-inner {
     flex-wrap: nowrap;
     justify-content: flex-start;
