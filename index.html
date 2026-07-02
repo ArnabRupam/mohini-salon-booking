@@ -8,965 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    /* ─── RESET & BASE ─── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: #111;
-      color: #e8e0cc;
-      font-family: 'Poppins', sans-serif;
-      font-weight: 300;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    /* ─── TOKEN SYSTEM ─── */
-    :root {
-      --gold: #D4AF37;
-      --gold-light: #e8cc6a;
-      --gold-dark: #a8891e;
-      --black: #0a0a0a;
-      --dark: #111111;
-      --dark2: #1a1a1a;
-      --dark3: #222222;
-      --cream: #e8e0cc;
-      --cream-dim: #b8a98a;
-      --border: rgba(212,175,55,0.25);
-      --border-strong: rgba(212,175,55,0.5);
-    }
-
-    /* ─── TYPOGRAPHY ─── */
-    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; }
-    .serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
-
-    /* ─── SCROLLBAR ─── */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--black); }
-    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
-
-    /* ─── UTILITIES ─── */
-    .gold { color: var(--gold); }
-    .text-center { text-align: center; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-    .section { padding: 90px 0; }
-    .section-label {
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 14px;
-    }
-    .section-title {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.2;
-      margin-bottom: 16px;
-      color: #fff;
-    }
-    .section-sub {
-      color: var(--cream-dim);
-      font-size: 0.95rem;
-      max-width: 520px;
-    }
-    .divider {
-      width: 60px; height: 2px;
-      background: linear-gradient(90deg, var(--gold), transparent);
-      margin: 20px 0 40px;
-    }
-    .divider.center { margin-left: auto; margin-right: auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); width: 120px; }
-
-    /* ─── GOLD BUTTON ─── */
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 32px;
-      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: #000;
-      font-family: 'Poppins', sans-serif;
-      font-weight: 600;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .btn::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .btn:hover::before { opacity: 1; }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,175,55,0.4); }
-    .btn span { position: relative; z-index: 1; }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 13px 32px;
-    }
-    .btn-outline::before { background: var(--gold); }
-    .btn-outline:hover { color: #000; }
-
-    /* ─── NAVBAR ─── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-      padding: 0 24px;
-      transition: all 0.4s ease;
-    }
-    nav.scrolled {
-      background: rgba(10,10,10,0.97);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 30px rgba(0,0,0,0.5);
-    }
-    .nav-inner {
-      max-width: 1100px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      height: 72px;
-    }
-    .nav-logo { text-decoration: none; }
-    .nav-logo-main {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--gold);
-      letter-spacing: 0.1em;
-      line-height: 1;
-    }
-    .nav-logo-sub {
-      font-size: 0.55rem;
-      letter-spacing: 0.25em;
-      color: var(--cream-dim);
-      text-transform: uppercase;
-    }
-    .nav-links {
-      display: flex; align-items: center; gap: 32px;
-      list-style: none;
-    }
-    .nav-links a {
-      font-size: 0.75rem;
-      font-weight: 400;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--cream-dim);
-      text-decoration: none;
-      transition: color 0.2s;
-      position: relative;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute; bottom: -4px; left: 0; right: 0;
-      height: 1px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transition: transform 0.3s;
-    }
-    .nav-links a:hover { color: var(--gold); }
-    .nav-links a:hover::after { transform: scaleX(1); }
-    .nav-book { padding: 10px 22px; font-size: 0.7rem; }
-    .hamburger {
-      display: none;
-      flex-direction: column; gap: 5px;
-      cursor: pointer; padding: 4px;
-    }
-    .hamburger span {
-      display: block; width: 24px; height: 1.5px;
-      background: var(--gold);
-      transition: all 0.3s;
-    }
-    .mobile-menu {
-      display: none;
-      position: fixed; top: 72px; left: 0; right: 0;
-      background: rgba(10,10,10,0.98);
-      border-bottom: 1px solid var(--border);
-      padding: 20px 24px 30px;
-      z-index: 999;
-    }
-    .mobile-menu.open { display: block; }
-    .mobile-menu a {
-      display: block;
-      padding: 12px 0;
-      font-size: 0.85rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--cream-dim);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      transition: color 0.2s;
-    }
-    .mobile-menu a:hover { color: var(--gold); }
-    .mobile-menu .btn { margin-top: 16px; width: 100%; justify-content: center; }
-
-    /* ─── HERO ─── */
-    #home {
-      min-height: 100vh;
-      display: flex; align-items: center;
-      position: relative;
-      overflow: hidden;
-      background: var(--black);
-    }
-    .hero-bg {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(212,175,55,0.08) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(212,175,55,0.05) 0%, transparent 60%);
-    }
-    .hero-grid {
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(212,175,55,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(212,175,55,0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-    }
-    .hero-content {
-      position: relative; z-index: 3;
-      max-width: 1100px; margin: 0 auto; padding: 0 24px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
-    }
-    .hero-text { padding-top: 100px; }
-    .hero-eyebrow {
-      font-size: 0.65rem;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 24px;
-      display: flex; align-items: center; gap: 16px;
-    }
-    .hero-eyebrow::before {
-      content: '';
-      display: block; width: 40px; height: 1px;
-      background: var(--gold);
-    }
-    .hero-h1 {
-      font-size: clamp(2.8rem, 5vw, 4.5rem);
-      line-height: 1.1;
-      color: #fff;
-      margin-bottom: 8px;
-    }
-    .hero-h1 .script {
-      display: block;
-      font-style: italic;
-      color: var(--gold);
-      font-size: 0.7em;
-    }
-    .hero-tagline {
-      font-size: 0.7rem;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: var(--cream-dim);
-      margin: 20px 0 32px;
-      padding: 12px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-desc {
-      font-size: 0.9rem;
-      color: var(--cream-dim);
-      margin-bottom: 40px;
-      line-height: 1.8;
-    }
-    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
-    .hero-badge {
-      position: absolute; right: 0; bottom: 0;
-      width: 340px; height: 340px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-    }
-    .hero-badge-ring {
-      width: 280px; height: 280px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      position: relative;
-      animation: slow-spin 30s linear infinite;
-    }
-    .hero-badge-ring::before {
-      content: '';
-      position: absolute; inset: -15px;
-      border-radius: 50%;
-      border: 1px dashed rgba(212,175,55,0.15);
-    }
-    .hero-badge-ring::after {
-      content: '✦';
-      position: absolute; top: -6px; left: 50%;
-      transform: translateX(-50%);
-      color: var(--gold);
-      font-size: 10px;
-    }
-    @keyframes slow-spin {
-      to { transform: rotate(360deg); }
-    }
-    .hero-badge-inner {
-      text-align: center;
-      animation: slow-spin 30s linear infinite reverse;
-    }
-    .hero-badge-icon { font-size: 3rem; margin-bottom: 8px; }
-    .hero-badge-text {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      color: var(--gold);
-      font-weight: 700;
-    }
-    .hero-badge-sub {
-      font-size: 0.6rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--cream-dim);
-      margin-top: 4px;
-    }
-    .hero-hours {
-      margin-top: 20px;
-      display: flex; align-items: center; gap: 10px;
-      font-size: 0.78rem;
-      color: var(--cream-dim);
-    }
-    .hero-hours .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-
-    /* ─── HERO BACKGROUND PORTRAIT IMAGE ─── */
-    .hero-bg-image {
-      position: absolute;
-      right: 3%;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 38%;
-      max-width: 420px;
-      min-width: 260px;
-      height: 90%;
-      max-height: 780px;
-      object-fit: contain;
-      object-position: center top;
-      opacity: 0.20;
-      pointer-events: none;
-      z-index: 1;
-      /* Gold-tint blend: sepia warms to amber, hue-rotate shifts toward gold, saturate punches it */
-      filter: sepia(0.6) hue-rotate(5deg) saturate(1.6) brightness(0.75) contrast(1.05);
-      mix-blend-mode: luminosity;
-      /* Soft vignette fade on edges so it dissolves into the dark background */
-      -webkit-mask-image:
-        radial-gradient(ellipse 85% 90% at 60% 50%, black 40%, transparent 100%);
-      mask-image:
-        radial-gradient(ellipse 85% 90% at 60% 50%, black 40%, transparent 100%);
-    }
-    /* Subtle gold glow behind the image */
-    .hero-bg-image-glow {
-      position: absolute;
-      right: 3%;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 38%;
-      max-width: 420px;
-      min-width: 260px;
-      height: 90%;
-      max-height: 780px;
-      pointer-events: none;
-      z-index: 0;
-      background: radial-gradient(ellipse 70% 80% at 60% 50%, rgba(212,175,55,0.07) 0%, transparent 75%);
-    }
-    @media (max-width: 900px) {
-      .hero-bg-image {
-        width: 50%;
-        right: -5%;
-        opacity: 0.10;
-        filter: sepia(0.6) hue-rotate(5deg) saturate(1.4) brightness(0.6) contrast(1.0);
-      }
-      .hero-bg-image-glow { display: none; }
-    }
-    @media (max-width: 640px) {
-      .hero-bg-image { display: none; }
-      .hero-bg-image-glow { display: none; }
-    }
-
-    /* ─── MARQUEE STRIP ─── */
-    .marquee-strip {
-      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
-      padding: 14px 0;
-      overflow: hidden;
-    }
-    .marquee-track {
-      display: flex; gap: 0;
-      animation: marquee 25s linear infinite;
-      white-space: nowrap;
-    }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-    .marquee-item {
-      display: inline-flex; align-items: center; gap: 24px;
-      padding: 0 30px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #000;
-    }
-    .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(0,0,0,0.4); }
-
-    /* ─── SERVICES ─── */
-    #services { background: var(--dark2); }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      margin-top: 50px;
-    }
-    .service-card {
-      background: var(--dark2);
-      padding: 40px 32px;
-      position: relative;
-      cursor: pointer;
-      transition: background 0.3s;
-      overflow: hidden;
-    }
-    .service-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      transform: scaleX(0);
-      transition: transform 0.4s;
-    }
-    .service-card:hover { background: #1f1f1f; }
-    .service-card:hover::before { transform: scaleX(1); }
-    .service-icon { font-size: 2.2rem; margin-bottom: 20px; }
-    .service-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      color: #fff;
-      margin-bottom: 8px;
-    }
-    .service-desc {
-      font-size: 0.8rem;
-      color: var(--cream-dim);
-      line-height: 1.7;
-      margin-bottom: 24px;
-    }
-    .service-price {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      color: var(--gold);
-      font-weight: 700;
-    }
-    .service-price span {
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.75rem;
-      color: var(--cream-dim);
-      margin-left: 4px;
-      font-weight: 300;
-    }
-    .service-book {
-      position: absolute; bottom: 28px; right: 28px;
-      width: 38px; height: 38px;
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--gold);
-      font-size: 1.1rem;
-      cursor: pointer;
-      transition: all 0.3s;
-      text-decoration: none;
-    }
-    .service-card:hover .service-book {
-      background: var(--gold);
-      color: #000;
-      border-color: var(--gold);
-    }
-
-    /* ─── PACKAGES ─── */
-    #packages { background: var(--dark); }
-    .packages-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 50px;
-    }
-    .package-card {
-      border: 1px solid var(--border);
-      padding: 40px 32px;
-      position: relative;
-      background: var(--dark2);
-      transition: transform 0.3s, border-color 0.3s;
-    }
-    .package-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--gold);
-    }
-    .package-card.featured {
-      border-color: var(--gold);
-      background: linear-gradient(160deg, #1a1a1a 0%, #201a05 100%);
-    }
-    .package-badge {
-      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-      background: var(--gold);
-      color: #000;
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      padding: 5px 18px;
-    }
-    .package-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      color: #fff;
-      margin-bottom: 6px;
-    }
-    .package-items {
-      list-style: none;
-      margin: 20px 0;
-    }
-    .package-items li {
-      font-size: 0.82rem;
-      color: var(--cream-dim);
-      padding: 7px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      display: flex; align-items: center; gap: 10px;
-    }
-    .package-items li::before { content: '✦'; color: var(--gold); font-size: 0.55rem; }
-    .package-pricing { margin-top: 24px; }
-    .package-original {
-      font-size: 0.82rem;
-      color: var(--cream-dim);
-      text-decoration: line-through;
-    }
-    .package-price {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      color: var(--gold);
-      font-weight: 700;
-      line-height: 1;
-      margin: 4px 0;
-    }
-    .package-save {
-      display: inline-block;
-      background: rgba(212,175,55,0.12);
-      color: var(--gold);
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 4px 12px;
-      letter-spacing: 0.1em;
-    }
-    .package-cta { display: block; margin-top: 28px; text-align: center; }
-
-    /* ─── BOOKING ─── */
-    #booking { background: var(--dark2); }
-    .booking-wrap {
-      display: grid; grid-template-columns: 1fr 1.6fr; gap: 60px; align-items: start;
-      margin-top: 50px;
-    }
-    .booking-info h3 {
-      font-size: 1.4rem; color: #fff; margin-bottom: 20px;
-    }
-    .booking-info p { font-size: 0.85rem; color: var(--cream-dim); margin-bottom: 32px; }
-    .info-items { display: flex; flex-direction: column; gap: 18px; }
-    .info-item {
-      display: flex; gap: 16px; align-items: flex-start;
-    }
-    .info-icon {
-      width: 40px; height: 40px; flex-shrink: 0;
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem;
-    }
-    .info-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
-    .info-val { font-size: 0.88rem; color: var(--cream-dim); margin-top: 2px; }
-    .booking-form {
-      background: var(--dark3);
-      border: 1px solid var(--border);
-      padding: 44px 40px;
-    }
-    .form-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem; color: #fff;
-      margin-bottom: 8px;
-    }
-    .form-sub { font-size: 0.8rem; color: var(--cream-dim); margin-bottom: 32px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .form-group { margin-bottom: 20px; }
-    label {
-      display: block;
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 8px;
-      font-weight: 500;
-    }
-    .optional { color: var(--cream-dim); font-weight: 300; text-transform: none; letter-spacing: 0; font-size: 0.68rem; }
-    input, select, textarea {
-      width: 100%;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      color: #fff;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 300;
-      padding: 13px 16px;
-      outline: none;
-      transition: border-color 0.3s, background 0.3s;
-      -webkit-appearance: none;
-    }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--gold);
-      background: rgba(212,175,55,0.04);
-    }
-    select option { background: #1a1a1a; color: #fff; }
-    textarea { resize: vertical; min-height: 90px; }
-    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.25); }
-    .form-submit { margin-top: 8px; }
-    .form-submit .btn { width: 100%; justify-content: center; padding: 16px; }
-    .form-note {
-      text-align: center;
-      font-size: 0.72rem;
-      color: var(--cream-dim);
-      margin-top: 12px;
-    }
-    /* Success */
-    #success-msg {
-      display: none;
-      background: linear-gradient(135deg, rgba(212,175,55,0.12), rgba(212,175,55,0.05));
-      border: 1px solid var(--gold);
-      padding: 32px;
-      text-align: center;
-      margin-top: 20px;
-    }
-    #success-msg h3 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.4rem; margin-bottom: 10px; }
-    #success-msg p { font-size: 0.88rem; color: var(--cream-dim); }
-
-    /* ── NEW SERVICE CHECKBOXES ── */
-    .service-checkbox-group {
-      border: 1px solid var(--border);
-      padding: 18px 16px 8px 16px;
-      background: rgba(255,255,255,0.02);
-      transition: border-color 0.3s, background 0.3s;
-    }
-    .service-checkbox-group:focus-within {
-      border-color: var(--gold);
-      background: rgba(212,175,55,0.04);
-    }
-    .checkbox-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 16px;
-    }
-    .checkbox-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 0;
-      cursor: pointer;
-    }
-    .checkbox-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      accent-color: var(--gold);
-      cursor: pointer;
-      -webkit-appearance: none;
-      appearance: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .checkbox-item input[type="checkbox"]:checked {
-      background: var(--gold);
-      border-color: var(--gold);
-    }
-    .checkbox-item input[type="checkbox"]:checked::after {
-      content: "✓";
-      font-size: 14px;
-      color: #000;
-      font-weight: 700;
-      line-height: 1;
-    }
-    .checkbox-item input[type="checkbox"]:hover {
-      border-color: var(--gold-light);
-      box-shadow: 0 0 0 2px rgba(212,175,55,0.2);
-    }
-    .checkbox-item label {
-      display: inline-block;
-      font-size: 0.82rem;
-      letter-spacing: 0.04em;
-      text-transform: none;
-      color: var(--cream-dim);
-      font-weight: 300;
-      margin-bottom: 0;
-      cursor: pointer;
-    }
-    .checkbox-item label:hover { color: #fff; }
-    .checkbox-error {
-      color: #e74c3c;
-      font-size: 0.78rem;
-      margin-top: 8px;
-      display: none;
-    }
-    .checkbox-error.show { display: block; }
-    .date-error {
-      color: #e74c3c;
-      font-size: 0.78rem;
-      margin-top: 4px;
-      display: none;
-    }
-    .date-error.show { display: block; }
-
-    @media (max-width: 640px) {
-      .checkbox-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ─── ABOUT ─── */
-    #about { background: var(--dark); }
-    .about-wrap {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center;
-    }
-    .about-visual {
-      position: relative;
-      aspect-ratio: 3/4; max-height: 520px;
-    }
-    .about-img-box {
-      width: 100%; height: 100%;
-      background: linear-gradient(160deg, #1a1a1a, #0d0d0d);
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      flex-direction: column; gap: 12px;
-    }
-    .about-monogram {
-      font-family: 'Playfair Display', serif;
-      font-size: 6rem;
-      color: var(--gold);
-      opacity: 0.15;
-      line-height: 1;
-    }
-    .about-badge-float {
-      position: absolute; bottom: -20px; right: -20px;
-      background: var(--gold);
-      color: #000;
-      padding: 20px 24px;
-      text-align: center;
-    }
-    .about-badge-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      font-weight: 700;
-      line-height: 1;
-    }
-    .about-badge-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; }
-    .about-text h2 { margin-bottom: 8px; }
-    .about-text p { font-size: 0.9rem; color: var(--cream-dim); margin-bottom: 18px; }
-    .about-values {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-      margin: 30px 0;
-    }
-    .about-value {
-      border-left: 2px solid var(--gold);
-      padding: 10px 16px;
-    }
-    .about-value-title { font-size: 0.85rem; color: #fff; font-weight: 600; margin-bottom: 4px; }
-    .about-value-desc { font-size: 0.78rem; color: var(--cream-dim); }
-
-    /* ─── GALLERY ─── */
-    #gallery { background: var(--dark2); }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(2, 200px);
-      gap: 8px;
-      margin-top: 50px;
-    }
-    .gallery-grid .g-item:first-child { grid-column: span 2; grid-row: span 2; }
-    .g-item {
-      background: var(--dark3);
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      flex-direction: column; gap: 8px;
-      overflow: hidden;
-      position: relative;
-      cursor: pointer;
-      transition: transform 0.3s;
-    }
-    .g-item:hover { transform: scale(1.02); z-index: 2; }
-    .g-item::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(0deg, rgba(0,0,0,0.6) 0%, transparent 60%);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .g-item:hover::after { opacity: 1; }
-    .g-icon { font-size: 2.5rem; opacity: 0.3; }
-    .g-label {
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--cream-dim);
-    }
-    .g-item:first-child .g-icon { font-size: 4rem; }
-
-    /* ─── CONTACT ─── */
-    #contact { background: var(--dark); }
-    .contact-wrap {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
-    }
-    .contact-map {
-      background: var(--dark2);
-      border: 1px solid var(--border);
-      min-height: 320px;
-      display: flex; align-items: center; justify-content: center;
-      flex-direction: column; gap: 12px;
-      padding: 40px;
-    }
-    .contact-map-icon { font-size: 3rem; color: var(--gold); opacity: 0.5; }
-    .contact-map p { font-size: 0.85rem; color: var(--cream-dim); text-align: center; }
-    .contact-map a {
-      display: inline-block;
-      color: var(--gold);
-      font-size: 0.78rem;
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2px;
-      margin-top: 8px;
-    }
-    .contact-details h3 { font-size: 1.5rem; color: #fff; margin-bottom: 8px; }
-    .contact-details .section-sub { margin-bottom: 36px; }
-    .contact-list { list-style: none; display: flex; flex-direction: column; gap: 22px; }
-    .contact-list li { display: flex; gap: 16px; align-items: flex-start; }
-    .c-icon {
-      width: 42px; height: 42px; flex-shrink: 0;
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; color: var(--gold);
-    }
-    .c-label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
-    .c-val { font-size: 0.88rem; color: var(--cream-dim); }
-    .c-val a { color: var(--cream-dim); text-decoration: none; }
-    .c-val a:hover { color: var(--gold); }
-    .social-strip {
-      display: flex; gap: 12px; margin-top: 36px;
-    }
-    .social-btn {
-      width: 42px; height: 42px;
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--cream-dim);
-      text-decoration: none;
-      font-size: 1rem;
-      transition: all 0.3s;
-    }
-    .social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,0.08); }
-
-    /* ─── FOOTER ─── */
-    footer {
-      background: var(--black);
-      border-top: 1px solid var(--border);
-      padding: 50px 24px 30px;
-    }
-    .footer-inner {
-      max-width: 1100px; margin: 0 auto;
-      display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 50px;
-      padding-bottom: 36px;
-      border-bottom: 1px solid var(--border);
-    }
-    .footer-brand .nav-logo-main { font-size: 1.6rem; }
-    .footer-brand p { font-size: 0.8rem; color: var(--cream-dim); margin-top: 16px; line-height: 1.8; max-width: 280px; }
-    .footer-col h4 {
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.65rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 20px;
-      font-weight: 600;
-    }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .footer-col ul li a {
-      font-size: 0.82rem;
-      color: var(--cream-dim);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-col ul li a:hover { color: var(--gold); }
-    .footer-bottom {
-      max-width: 1100px; margin: 0 auto;
-      display: flex; justify-content: space-between; align-items: center;
-      padding-top: 24px;
-      font-size: 0.72rem;
-      color: var(--cream-dim);
-    }
-    .footer-bottom span { color: var(--gold); }
-
-    /* ─── WHATSAPP FLOAT ─── */
-    .wa-float {
-      position: fixed; bottom: 28px; right: 28px; z-index: 999;
-      width: 56px; height: 56px;
-      background: #25D366;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      text-decoration: none;
-      font-size: 1.6rem;
-      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.6); }
-    .wa-pulse {
-      position: absolute; inset: -4px;
-      border-radius: 50%;
-      border: 2px solid rgba(37,211,102,0.4);
-      animation: wa-ping 2s infinite;
-    }
-    @keyframes wa-ping { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
-
-    /* ─── ANIMATIONS ─── */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .fade-up:nth-child(2) { transition-delay: 0.1s; }
-    .fade-up:nth-child(3) { transition-delay: 0.2s; }
-    .fade-up:nth-child(4) { transition-delay: 0.3s; }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 900px) {
-      .hero-content { grid-template-columns: 1fr; }
-      .hero-badge { display: none; }
-      .hero-text { padding-top: 120px; }
-      .services-grid { grid-template-columns: 1fr 1fr; }
-      .packages-grid { grid-template-columns: 1fr; max-width: 480px; margin-left: auto; margin-right: auto; }
-      .booking-wrap { grid-template-columns: 1fr; }
-      .about-wrap { grid-template-columns: 1fr; }
-      .about-visual { max-height: 300px; }
-      .contact-wrap { grid-template-columns: 1fr; }
-      .footer-inner { grid-template-columns: 1fr 1fr; }
-      .footer-brand { grid-column: span 2; }
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
-      .gallery-grid .g-item:first-child { grid-column: span 2; }
-    }
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .nav-book { display: none; }
-      .hamburger { display: flex; }
-      .section { padding: 60px 0; }
-      .services-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .booking-form { padding: 28px 24px; }
-      .footer-inner { grid-template-columns: 1fr; }
-      .footer-brand { grid-column: span 1; }
-      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
-      .about-values { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
@@ -1059,20 +101,20 @@
 ══════════════════════════════════ -->
 <div class="marquee-strip">
   <div class="marquee-track" id="marquee-track">
-    <div class="marquee-item">Facial Treatments <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Hair Services <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Skin Care <div class="marquee-dot"></div></div>
     <div class="marquee-item">Bridal Makeup <div class="marquee-dot"></div></div>
     <div class="marquee-item">Korean Hair Spa <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Manicure &amp; Pedicure <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Premium Packages <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Free Cancellation <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Open All Days <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Facial Treatments <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Waxing <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Threading <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Hair Color <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Hair Services <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Skin Care <div class="marquee-dot"></div></div>
     <div class="marquee-item">Bridal Makeup <div class="marquee-dot"></div></div>
     <div class="marquee-item">Korean Hair Spa <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Manicure &amp; Pedicure <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Premium Packages <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Free Cancellation <div class="marquee-dot"></div></div>
-    <div class="marquee-item">Open All Days <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Waxing <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Threading <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Hair Color <div class="marquee-dot"></div></div>
   </div>
 </div>
 
@@ -1090,53 +132,590 @@
       </p>
     </div>
 
+    <!-- Filter Tabs -->
+    <div class="service-filter-bar">
+      <div class="service-filter-inner">
+        <button class="filter-tab active" data-filter="hair">Hair</button>
+        <button class="filter-tab" data-filter="haircolor">Hair Color</button>
+        <button class="filter-tab" data-filter="skincare">Skin Care</button>
+        <button class="filter-tab" data-filter="technical">Technical</button>
+        <button class="filter-tab" data-filter="fairness">Fairness</button>
+        <button class="filter-tab" data-filter="threading">Threading</button>
+        <button class="filter-tab" data-filter="waxing">Waxing</button>
+        <button class="filter-tab" data-filter="other">Other</button>
+        <button class="filter-tab" data-filter="packages">Packages</button>
+        <button class="filter-tab" data-filter="all">All</button>
+      </div>
+    </div>
+
     <div class="services-grid">
 
-      <div class="service-card fade-up">
+      <!-- Hair Services -->
+      <div class="service-card fade-up" data-category="hair">
         <div class="service-icon">✂️</div>
-        <div class="service-name">Haircut</div>
-        <div class="service-desc">Precision cuts tailored to your face shape and lifestyle. Walk in and leave transformed.</div>
+        <div class="service-name">Straight Cut</div>
+        <div class="service-desc">Precision haircut for a clean, straight finish.</div>
+        <div class="service-price">₹100 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="hair">
+        <div class="service-icon">✂️</div>
+        <div class="service-name">Round Cut</div>
+        <div class="service-desc">Classic round shape cut for a soft, feminine look.</div>
+        <div class="service-price">₹150 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="hair">
+        <div class="service-icon">✂️</div>
+        <div class="service-name">"U" Cut</div>
+        <div class="service-desc">Elegant U-shaped cut for a voluminous appearance.</div>
+        <div class="service-price">₹200 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="hair">
+        <div class="service-icon">✂️</div>
+        <div class="service-name">"V" Cut</div>
+        <div class="service-desc">Trendy V-shaped cut for a dramatic, flared look.</div>
+        <div class="service-price">₹250 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="hair">
+        <div class="service-icon">✂️</div>
+        <div class="service-name">Step Cut</div>
+        <div class="service-desc">Multi-layered cut for added texture and movement.</div>
+        <div class="service-price">₹300 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="hair">
+        <div class="service-icon">✂️</div>
+        <div class="service-name">Layer Cut</div>
+        <div class="service-desc">Expert layering to enhance hair volume and style.</div>
+        <div class="service-price">₹300 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="hair">
+        <div class="service-icon">✂️</div>
+        <div class="service-name">Mix & Match Cut</div>
+        <div class="service-desc">Customized blending of different cutting techniques.</div>
+        <div class="service-price">₹300 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="hair">
+        <div class="service-icon">✂️</div>
+        <div class="service-name">Graduation Cut</div>
+        <div class="service-desc">Gradual layering for a seamless, flowing look.</div>
+        <div class="service-price">₹300 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="hair">
+        <div class="service-icon">✂️</div>
+        <div class="service-name">Mushroom Cut</div>
+        <div class="service-desc">Classic rounded cut for a neat, tidy appearance.</div>
+        <div class="service-price">₹200 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="hair">
+        <div class="service-icon">✂️</div>
+        <div class="service-name">Boys Cut</div>
+        <div class="service-desc">Trendy, short boyish haircut for a chic look.</div>
+        <div class="service-price">₹150 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="hair">
+        <div class="service-icon">✂️</div>
+        <div class="service-name">Children Cut</div>
+        <div class="service-desc">Gentle, age-appropriate haircut for kids.</div>
+        <div class="service-price">₹150 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="hair">
+        <div class="service-icon">💧</div>
+        <div class="service-name">Hair Wash</div>
+        <div class="service-desc">Deep cleansing and refreshing hair wash.</div>
+        <div class="service-price">₹200 <span>onwards</span></div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="hair">
+        <div class="service-icon">💧</div>
+        <div class="service-name">Ozone Therapy</div>
+        <div class="service-desc">Revitalizing ozone treatment for scalp and hair health.</div>
         <div class="service-price">₹500 <span>onwards</span></div>
         <a href="#booking" class="service-book" title="Book">→</a>
       </div>
 
-      <div class="service-card fade-up">
-        <div class="service-icon">✨</div>
-        <div class="service-name">Facial</div>
-        <div class="service-desc">Deeply nourishing facials that cleanse, exfoliate, and restore your natural radiance.</div>
-        <div class="service-price">₹1,200 <span>onwards</span></div>
+      <div class="service-card fade-up" data-category="hair">
+        <div class="service-icon">💆</div>
+        <div class="service-name">Oil Massage</div>
+        <div class="service-desc">Relaxing head and scalp massage with nourishing oils.</div>
+        <div class="service-price">₹300 <span>onwards</span></div>
         <a href="#booking" class="service-book" title="Book">→</a>
       </div>
 
-      <div class="service-card fade-up">
+      <!-- Hair Color Services -->
+      <div class="service-card fade-up" data-category="haircolor">
+        <div class="service-icon">🎨</div>
+        <div class="service-name">Ammonia Color</div>
+        <div class="service-desc">Long-lasting ammonia-based hair color by L'Oréal.</div>
+        <div class="service-price">₹650–₹2,000</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="haircolor">
+        <div class="service-icon">🎨</div>
+        <div class="service-name">Ammonia Free Color</div>
+        <div class="service-desc">Gentle, ammonia-free color for sensitive scalps.</div>
+        <div class="service-price">₹650–₹2,000</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="haircolor">
+        <div class="service-icon">🎨</div>
+        <div class="service-name">Highlights</div>
+        <div class="service-desc">Beautiful highlights to add dimension and shine.</div>
+        <div class="service-price">₹1,500–₹2,500</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="haircolor">
+        <div class="service-icon">🎨</div>
+        <div class="service-name">Root Touch-up</div>
+        <div class="service-desc">Perfect root coverage for natural, seamless color.</div>
+        <div class="service-price">₹650</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <!-- Skin Care Services -->
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Cleanup</div>
+        <div class="service-desc">Deep cleansing to remove impurities and dead skin.</div>
+        <div class="service-price">₹350</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Herbal</div>
+        <div class="service-desc">Natural herbal treatment for glowing skin.</div>
+        <div class="service-price">₹400</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Lotus</div>
+        <div class="service-desc">Lotus-infused treatment for rejuvenated skin.</div>
+        <div class="service-price">₹500</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Anti Tan</div>
+        <div class="service-desc">Effective anti-tan treatment for brighter skin.</div>
+        <div class="service-price">₹800</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Shahnaz</div>
+        <div class="service-desc">Premium Shahnaz Ayurvedic skincare treatment.</div>
+        <div class="service-price">₹600</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Pearl</div>
+        <div class="service-desc">Pearl-infused facial for radiant, glowing skin.</div>
+        <div class="service-price">₹700</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Gold</div>
+        <div class="service-desc">Luxurious gold facial for youthful, bright skin.</div>
+        <div class="service-price">₹800</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Diamond</div>
+        <div class="service-desc">Premium diamond facial for ultimate skin radiance.</div>
+        <div class="service-price">₹900</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">O3+</div>
+        <div class="service-desc">Advanced O3+ treatment for skin rejuvenation.</div>
+        <div class="service-price">₹3,000</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">D-Tan Pack</div>
+        <div class="service-desc">De-tanning pack to restore natural skin tone.</div>
+        <div class="service-price">₹350–₹500</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Blue Berry</div>
+        <div class="service-desc">Antioxidant-rich blueberry facial for glowing skin.</div>
+        <div class="service-price">₹700</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Gold Facial</div>
+        <div class="service-desc">Premium gold facial for a luxurious glow.</div>
+        <div class="service-price">₹800</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Whitening</div>
+        <div class="service-desc">Skin whitening treatment for even skin tone.</div>
+        <div class="service-price">₹1,500</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Bridal Facial</div>
+        <div class="service-desc">Special facial for brides-to-be for that perfect glow.</div>
+        <div class="service-price">₹1,500</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Green Tea</div>
+        <div class="service-desc">Green tea facial for antioxidant-rich skin care.</div>
+        <div class="service-price">₹800</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Melano Care</div>
+        <div class="service-desc">Specialized treatment for pigmentation and melasma.</div>
+        <div class="service-price">₹1,100</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Hydra Facial</div>
+        <div class="service-desc">Deep hydrating facial for plump, glowing skin.</div>
+        <div class="service-price">₹2,500</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Korean Facial</div>
+        <div class="service-desc">K-beauty inspired facial for glass-like skin.</div>
+        <div class="service-price">₹2,800</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="skincare">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Body Polishing</div>
+        <div class="service-desc">Full body polishing for smooth, glowing skin.</div>
+        <div class="service-price">₹1,500–₹2,500</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <!-- Technical Services -->
+      <div class="service-card fade-up" data-category="technical">
+        <div class="service-icon">💇</div>
+        <div class="service-name">Spa</div>
+        <div class="service-desc">Relaxing spa treatment by L'Oréal.</div>
+        <div class="service-price">₹650</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="technical">
+        <div class="service-icon">💇</div>
+        <div class="service-name">Keratin</div>
+        <div class="service-desc">Keratin treatment for smooth, frizz-free hair.</div>
+        <div class="service-price">₹350</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="technical">
+        <div class="service-icon">💇</div>
+        <div class="service-name">Heena</div>
+        <div class="service-desc">Natural henna treatment for healthy, conditioned hair.</div>
+        <div class="service-price">₹300</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="technical">
+        <div class="service-icon">💇</div>
+        <div class="service-name">Smoothing</div>
+        <div class="service-desc">Professional smoothing treatment for sleek hair.</div>
+        <div class="service-price">₹3,500</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="technical">
+        <div class="service-icon">💇</div>
+        <div class="service-name">Straightening</div>
+        <div class="service-desc">Permanent hair straightening for sleek, manageable hair.</div>
+        <div class="service-price">₹3,500</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="technical">
+        <div class="service-icon">💇</div>
+        <div class="service-name">Korean Hair Spa</div>
+        <div class="service-desc">K-beauty inspired deep conditioning treatment.</div>
+        <div class="service-price">₹1,500–₹3,000</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="technical">
+        <div class="service-icon">💇</div>
+        <div class="service-name">Foot Spa</div>
+        <div class="service-desc">Relaxing foot spa for tired, achy feet.</div>
+        <div class="service-price">₹1,500</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <!-- Fairness Services -->
+      <div class="service-card fade-up" data-category="fairness">
+        <div class="service-icon">🌟</div>
+        <div class="service-name">Herbal</div>
+        <div class="service-desc">Natural herbal fairness treatment.</div>
+        <div class="service-price">₹250</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="fairness">
+        <div class="service-icon">🌟</div>
+        <div class="service-name">Oxy</div>
+        <div class="service-desc">Oxygen-based treatment for skin brightening.</div>
+        <div class="service-price">₹400</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="fairness">
+        <div class="service-icon">🌟</div>
+        <div class="service-name">Gold</div>
+        <div class="service-desc">Gold-infused fairness treatment for radiant skin.</div>
+        <div class="service-price">₹350</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="fairness">
+        <div class="service-icon">🌟</div>
+        <div class="service-name">Bleach (Half)</div>
+        <div class="service-desc">Half body bleach for skin brightening.</div>
+        <div class="service-price">₹300</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="fairness">
+        <div class="service-icon">🌟</div>
+        <div class="service-name">Bleach (Full)</div>
+        <div class="service-desc">Full body bleach for complete skin brightening.</div>
+        <div class="service-price">₹400</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="fairness">
+        <div class="service-icon">🌟</div>
+        <div class="service-name">Hand Bleach</div>
+        <div class="service-desc">Hands bleach for fairer, brighter hands.</div>
+        <div class="service-price">₹300</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="fairness">
+        <div class="service-icon">🌟</div>
+        <div class="service-name">Feet Bleach</div>
+        <div class="service-desc">Feet bleach for brighter, polished feet.</div>
+        <div class="service-price">₹300</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <!-- Threading -->
+      <div class="service-card fade-up" data-category="threading">
+        <div class="service-icon">🧵</div>
+        <div class="service-name">Eyebrow</div>
+        <div class="service-desc">Precision eyebrow threading for perfect arches.</div>
+        <div class="service-price">₹30</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="threading">
+        <div class="service-icon">🧵</div>
+        <div class="service-name">Forehead</div>
+        <div class="service-desc">Forehead threading for a clean, smooth look.</div>
+        <div class="service-price">₹10</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="threading">
+        <div class="service-icon">🧵</div>
+        <div class="service-name">Upper Lip</div>
+        <div class="service-desc">Upper lip threading for a flawless upper lip.</div>
+        <div class="service-price">₹10</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="threading">
+        <div class="service-icon">🧵</div>
+        <div class="service-name">Chin</div>
+        <div class="service-desc">Chin threading for a smooth, hair-free chin.</div>
+        <div class="service-price">₹10</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="threading">
+        <div class="service-icon">🧵</div>
+        <div class="service-name">Full Face</div>
+        <div class="service-desc">Complete face threading for a flawless finish.</div>
+        <div class="service-price">₹120</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <!-- Waxing -->
+      <div class="service-card fade-up" data-category="waxing">
+        <div class="service-icon">🕯️</div>
+        <div class="service-name">Half Hand Wax</div>
+        <div class="service-desc">Half arm waxing for smooth, hair-free arms.</div>
+        <div class="service-price">₹400</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="waxing">
+        <div class="service-icon">🕯️</div>
+        <div class="service-name">Full Hand Wax</div>
+        <div class="service-desc">Full arm waxing for silky smooth arms.</div>
+        <div class="service-price">₹650</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="waxing">
+        <div class="service-icon">🕯️</div>
+        <div class="service-name">Half Leg Wax</div>
+        <div class="service-desc">Half leg waxing for smooth, hair-free legs.</div>
+        <div class="service-price">₹350–₹400</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="waxing">
+        <div class="service-icon">🕯️</div>
+        <div class="service-name">Full Leg Wax</div>
+        <div class="service-desc">Full leg waxing for perfectly smooth legs.</div>
+        <div class="service-price">₹700–₹800</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="waxing">
+        <div class="service-icon">🕯️</div>
+        <div class="service-name">Full Face Wax</div>
+        <div class="service-desc">Complete face waxing for a flawless look.</div>
+        <div class="service-price">₹150–₹180</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="waxing">
+        <div class="service-icon">🕯️</div>
+        <div class="service-name">Under Arms Wax</div>
+        <div class="service-desc">Underarm waxing for smooth, clean underarms.</div>
+        <div class="service-price">₹100–₹120</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <!-- Other Services -->
+      <div class="service-card fade-up" data-category="other">
+        <div class="service-icon">💅</div>
+        <div class="service-name">Pedicure</div>
+        <div class="service-desc">Luxurious pedicure for soft, beautiful feet.</div>
+        <div class="service-price">₹500</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="other">
         <div class="service-icon">💅</div>
         <div class="service-name">Manicure</div>
-        <div class="service-desc">Pamper your hands with our luxurious manicure — nail shaping, cuticle care, and polish.</div>
-        <div class="service-price">₹800 <span>onwards</span></div>
+        <div class="service-desc">Pampering manicure for gorgeous, healthy hands.</div>
+        <div class="service-price">₹200–₹400</div>
         <a href="#booking" class="service-book" title="Book">→</a>
       </div>
 
-      <div class="service-card fade-up">
-        <div class="service-icon">🦶</div>
-        <div class="service-name">Pedicure</div>
-        <div class="service-desc">A full foot-care ritual: soaking, exfoliation, massage, and polished nails to complete the look.</div>
-        <div class="service-price">₹900 <span>onwards</span></div>
+      <div class="service-card fade-up" data-category="other">
+        <div class="service-icon">💎</div>
+        <div class="service-name">Ear Piercing</div>
+        <div class="service-desc">Safe and hygienic ear piercing.</div>
+        <div class="service-price">₹300</div>
         <a href="#booking" class="service-book" title="Book">→</a>
       </div>
 
-      <div class="service-card fade-up">
+      <div class="service-card fade-up" data-category="other">
+        <div class="service-icon">💎</div>
+        <div class="service-name">Nose Piercing</div>
+        <div class="service-desc">Safe and hygienic nose piercing.</div>
+        <div class="service-price">₹200</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="other">
+        <div class="service-icon">🎨</div>
+        <div class="service-name">Tattoo</div>
+        <div class="service-desc">Professional tattoo art starting from ₹1,000.</div>
+        <div class="service-price">₹1,000</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <!-- Makeover Packages -->
+      <div class="service-card fade-up" data-category="packages">
         <div class="service-icon">👰</div>
-        <div class="service-name">Bridal Makeup</div>
-        <div class="service-desc">Your wedding day, perfected. Stunning, long-lasting bridal looks by expert artists.</div>
-        <div class="service-price">₹3,000 <span>onwards</span></div>
+        <div class="service-name">Bridal Package</div>
+        <div class="service-desc">Complete bridal package for a stunning wedding look.</div>
+        <div class="service-price">₹5,500–₹7,500</div>
         <a href="#booking" class="service-book" title="Book">→</a>
       </div>
 
-      <div class="service-card fade-up">
-        <div class="service-icon">🌸</div>
-        <div class="service-name">Korean Hair Spa</div>
-        <div class="service-desc">K-beauty inspired deep conditioning treatment for silky, healthy, frizz-free hair.</div>
-        <div class="service-price">₹1,500 <span>onwards</span></div>
+      <div class="service-card fade-up" data-category="packages">
+        <div class="service-icon">👰</div>
+        <div class="service-name">Bridal Makeover</div>
+        <div class="service-desc">Premium bridal makeover for the perfect wedding day.</div>
+        <div class="service-price">₹12,000–₹20,000</div>
+        <a href="#booking" class="service-book" title="Book">→</a>
+      </div>
+
+      <div class="service-card fade-up" data-category="packages">
+        <div class="service-icon">👰</div>
+        <div class="service-name">Party Makeover</div>
+        <div class="service-desc">Stunning party makeover for any special occasion.</div>
+        <div class="service-price">₹2,000–₹3,000</div>
         <a href="#booking" class="service-book" title="Book">→</a>
       </div>
 
@@ -1163,14 +742,14 @@
       <div class="package-card fade-up">
         <div class="package-name">Gold Package</div>
         <ul class="package-items">
-          <li>Facial</li>
+          <li>Gold Facial</li>
           <li>Manicure</li>
           <li>Pedicure</li>
         </ul>
         <div class="package-pricing">
-          <div class="package-original">₹2,900 (actual value)</div>
-          <div class="package-price">₹2,500</div>
-          <div class="package-save">Save ₹400</div>
+          <div class="package-original">₹2,100 (actual value)</div>
+          <div class="package-price">₹1,800</div>
+          <div class="package-save">Save ₹300</div>
         </div>
         <a href="#booking" class="btn package-cta"><span>Book Package</span></a>
       </div>
@@ -1181,11 +760,12 @@
         <ul class="package-items">
           <li>Bridal Makeup</li>
           <li>Korean Hair Spa</li>
+          <li>Bridal Facial</li>
         </ul>
         <div class="package-pricing">
-          <div class="package-original">₹4,500 (actual value)</div>
-          <div class="package-price">₹4,000</div>
-          <div class="package-save">Save ₹500</div>
+          <div class="package-original">₹6,000 (actual value)</div>
+          <div class="package-price">₹5,000</div>
+          <div class="package-save">Save ₹1,000</div>
         </div>
         <a href="#booking" class="btn package-cta"><span>Book Package</span></a>
       </div>
@@ -1193,14 +773,14 @@
       <div class="package-card fade-up">
         <div class="package-name">Premium Glow</div>
         <ul class="package-items">
-          <li>Haircut</li>
-          <li>Facial</li>
+          <li>Layer Cut</li>
+          <li>Hydra Facial</li>
           <li>Korean Hair Spa</li>
         </ul>
         <div class="package-pricing">
-          <div class="package-original">₹3,200 (actual value)</div>
-          <div class="package-price">₹2,800</div>
-          <div class="package-save">Save ₹400</div>
+          <div class="package-original">₹4,300 (actual value)</div>
+          <div class="package-price">₹3,800</div>
+          <div class="package-save">Save ₹500</div>
         </div>
         <a href="#booking" class="btn package-cta"><span>Book Package</span></a>
       </div>
@@ -1255,6 +835,16 @@
             </div>
           </div>
         </div>
+
+        <!-- Notes Section -->
+        <div style="margin-top: 32px; padding: 20px; border: 1px solid var(--border); background: rgba(212,175,55,0.05);">
+          <div style="font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px;">Important Notes</div>
+          <ul style="list-style: none; font-size: 0.78rem; color: var(--cream-dim); line-height: 1.8;">
+            <li style="padding: 4px 0;">• All technical service prices are exclusive of other services.</li>
+            <li style="padding: 4px 0;">• Additional charges may apply for long or thick hair.</li>
+            <li style="padding: 4px 0;">• Advance payment for bridal bookings is non-refundable in case of cancellation.</li>
+          </ul>
+        </div>
       </div>
 
       <div class="booking-form">
@@ -1278,46 +868,316 @@
             <input type="email" id="email" name="email" placeholder="your@email.com" />
           </div>
 
-          <!-- ── MODIFICATION 1: Checkbox group instead of dropdown ── -->
+          <!-- Service Checkboxes -->
           <div class="form-group">
             <label>Select Services *</label>
             <div class="service-checkbox-group">
+
+              <!-- Checkbox Filter Tabs -->
+              <div class="checkbox-filter-bar">
+                <div class="checkbox-filter-inner">
+                  <button type="button" class="filter-tab active" data-filter="hair">Hair</button>
+                  <button type="button" class="filter-tab" data-filter="haircolor">Hair Color</button>
+                  <button type="button" class="filter-tab" data-filter="skincare">Skin Care</button>
+                  <button type="button" class="filter-tab" data-filter="technical">Technical</button>
+                  <button type="button" class="filter-tab" data-filter="fairness">Fairness</button>
+                  <button type="button" class="filter-tab" data-filter="threading">Threading</button>
+                  <button type="button" class="filter-tab" data-filter="waxing">Waxing</button>
+                  <button type="button" class="filter-tab" data-filter="other">Other</button>
+                  <button type="button" class="filter-tab" data-filter="packages">Packages</button>
+                  <button type="button" class="filter-tab" data-filter="all">All</button>
+                </div>
+              </div>
+
               <div class="checkbox-grid">
-                <div class="checkbox-item">
-                  <input type="checkbox" id="svc_haircut" value="Haircut – ₹500" />
-                  <label for="svc_haircut">Haircut – ₹500</label>
+                <!-- Hair Services -->
+                <div class="checkbox-item" data-category="hair">
+                  <input type="checkbox" id="svc_straight_cut" value="Straight Cut – ₹100" />
+                  <label for="svc_straight_cut">Straight Cut – ₹100</label>
                 </div>
-                <div class="checkbox-item">
-                  <input type="checkbox" id="svc_facial" value="Facial – ₹1,200" />
-                  <label for="svc_facial">Facial – ₹1,200</label>
+                <div class="checkbox-item" data-category="hair">
+                  <input type="checkbox" id="svc_round_cut" value="Round Cut – ₹150" />
+                  <label for="svc_round_cut">Round Cut – ₹150</label>
                 </div>
-                <div class="checkbox-item">
-                  <input type="checkbox" id="svc_manicure" value="Manicure – ₹800" />
-                  <label for="svc_manicure">Manicure – ₹800</label>
+                <div class="checkbox-item" data-category="hair">
+                  <input type="checkbox" id="svc_u_cut" value="U Cut – ₹200" />
+                  <label for="svc_u_cut">U Cut – ₹200</label>
                 </div>
-                <div class="checkbox-item">
-                  <input type="checkbox" id="svc_pedicure" value="Pedicure – ₹900" />
-                  <label for="svc_pedicure">Pedicure – ₹900</label>
+                <div class="checkbox-item" data-category="hair">
+                  <input type="checkbox" id="svc_v_cut" value="V Cut – ₹250" />
+                  <label for="svc_v_cut">V Cut – ₹250</label>
                 </div>
-                <div class="checkbox-item">
-                  <input type="checkbox" id="svc_bridal" value="Bridal Makeup – ₹3,000" />
-                  <label for="svc_bridal">Bridal Makeup – ₹3,000</label>
+                <div class="checkbox-item" data-category="hair">
+                  <input type="checkbox" id="svc_step_cut" value="Step Cut – ₹300" />
+                  <label for="svc_step_cut">Step Cut – ₹300</label>
                 </div>
-                <div class="checkbox-item">
-                  <input type="checkbox" id="svc_hairspa" value="Korean Hair Spa – ₹1,500" />
-                  <label for="svc_hairspa">Korean Hair Spa – ₹1,500</label>
+                <div class="checkbox-item" data-category="hair">
+                  <input type="checkbox" id="svc_layer_cut" value="Layer Cut – ₹300" />
+                  <label for="svc_layer_cut">Layer Cut – ₹300</label>
                 </div>
-                <div class="checkbox-item">
-                  <input type="checkbox" id="svc_gold" value="Gold Package (Facial + Manicure + Pedicure) – ₹2,500" />
-                  <label for="svc_gold">Gold Package – ₹2,500</label>
+                <div class="checkbox-item" data-category="hair">
+                  <input type="checkbox" id="svc_mix_match" value="Mix & Match Cut – ₹300" />
+                  <label for="svc_mix_match">Mix & Match Cut – ₹300</label>
                 </div>
-                <div class="checkbox-item">
-                  <input type="checkbox" id="svc_bridal_special" value="Bridal Special (Bridal Makeup + Korean Hair Spa) – ₹4,000" />
-                  <label for="svc_bridal_special">Bridal Special – ₹4,000</label>
+                <div class="checkbox-item" data-category="hair">
+                  <input type="checkbox" id="svc_graduation" value="Graduation Cut – ₹300" />
+                  <label for="svc_graduation">Graduation Cut – ₹300</label>
                 </div>
-                <div class="checkbox-item">
-                  <input type="checkbox" id="svc_premium_glow" value="Premium Glow (Haircut + Facial + Korean Hair Spa) – ₹2,800" />
-                  <label for="svc_premium_glow">Premium Glow – ₹2,800</label>
+                <div class="checkbox-item" data-category="hair">
+                  <input type="checkbox" id="svc_mushroom" value="Mushroom Cut – ₹200" />
+                  <label for="svc_mushroom">Mushroom Cut – ₹200</label>
+                </div>
+                <div class="checkbox-item" data-category="hair">
+                  <input type="checkbox" id="svc_boys_cut" value="Boys Cut – ₹150" />
+                  <label for="svc_boys_cut">Boys Cut – ₹150</label>
+                </div>
+                <div class="checkbox-item" data-category="hair">
+                  <input type="checkbox" id="svc_children_cut" value="Children Cut – ₹150" />
+                  <label for="svc_children_cut">Children Cut – ₹150</label>
+                </div>
+                <div class="checkbox-item" data-category="hair">
+                  <input type="checkbox" id="svc_hair_wash" value="Hair Wash – ₹200" />
+                  <label for="svc_hair_wash">Hair Wash – ₹200</label>
+                </div>
+                <div class="checkbox-item" data-category="hair">
+                  <input type="checkbox" id="svc_ozone" value="Ozone Therapy – ₹500" />
+                  <label for="svc_ozone">Ozone Therapy – ₹500</label>
+                </div>
+                <div class="checkbox-item" data-category="hair">
+                  <input type="checkbox" id="svc_oil_massage" value="Oil Massage – ₹300" />
+                  <label for="svc_oil_massage">Oil Massage – ₹300</label>
+                </div>
+                <!-- Hair Color -->
+                <div class="checkbox-item" data-category="haircolor">
+                  <input type="checkbox" id="svc_ammonia_color" value="Ammonia Color – ₹650–₹2,000" />
+                  <label for="svc_ammonia_color">Ammonia Color – ₹650–₹2,000</label>
+                </div>
+                <div class="checkbox-item" data-category="haircolor">
+                  <input type="checkbox" id="svc_ammonia_free" value="Ammonia Free Color – ₹650–₹2,000" />
+                  <label for="svc_ammonia_free">Ammonia Free Color – ₹650–₹2,000</label>
+                </div>
+                <div class="checkbox-item" data-category="haircolor">
+                  <input type="checkbox" id="svc_highlights" value="Highlights – ₹1,500–₹2,500" />
+                  <label for="svc_highlights">Highlights – ₹1,500–₹2,500</label>
+                </div>
+                <div class="checkbox-item" data-category="haircolor">
+                  <input type="checkbox" id="svc_root_touch" value="Root Touch-up – ₹650" />
+                  <label for="svc_root_touch">Root Touch-up – ₹650</label>
+                </div>
+                <!-- Skin Care -->
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_cleanup" value="Cleanup – ₹350" />
+                  <label for="svc_cleanup">Cleanup – ₹350</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_herbal" value="Herbal – ₹400" />
+                  <label for="svc_herbal">Herbal – ₹400</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_lotus" value="Lotus – ₹500" />
+                  <label for="svc_lotus">Lotus – ₹500</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_anti_tan" value="Anti Tan – ₹800" />
+                  <label for="svc_anti_tan">Anti Tan – ₹800</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_shahnaz" value="Shahnaz – ₹600" />
+                  <label for="svc_shahnaz">Shahnaz – ₹600</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_pearl" value="Pearl – ₹700" />
+                  <label for="svc_pearl">Pearl – ₹700</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_gold_facial" value="Gold Facial – ₹800" />
+                  <label for="svc_gold_facial">Gold Facial – ₹800</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_diamond" value="Diamond – ₹900" />
+                  <label for="svc_diamond">Diamond – ₹900</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_o3" value="O3+ – ₹3,000" />
+                  <label for="svc_o3">O3+ – ₹3,000</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_dtan" value="D-Tan Pack – ₹350–₹500" />
+                  <label for="svc_dtan">D-Tan Pack – ₹350–₹500</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_blueberry" value="Blue Berry – ₹700" />
+                  <label for="svc_blueberry">Blue Berry – ₹700</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_gold_facial_dup" value="Gold Facial – ₹800" />
+                  <label for="svc_gold_facial_dup">Gold Facial – ₹800</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_whitening" value="Whitening – ₹1,500" />
+                  <label for="svc_whitening">Whitening – ₹1,500</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_bridal_facial" value="Bridal Facial – ₹1,500" />
+                  <label for="svc_bridal_facial">Bridal Facial – ₹1,500</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_green_tea" value="Green Tea – ₹800" />
+                  <label for="svc_green_tea">Green Tea – ₹800</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_melano" value="Melano Care – ₹1,100" />
+                  <label for="svc_melano">Melano Care – ₹1,100</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_hydra" value="Hydra Facial – ₹2,500" />
+                  <label for="svc_hydra">Hydra Facial – ₹2,500</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_korean_facial" value="Korean Facial – ₹2,800" />
+                  <label for="svc_korean_facial">Korean Facial – ₹2,800</label>
+                </div>
+                <div class="checkbox-item" data-category="skincare">
+                  <input type="checkbox" id="svc_body_polish" value="Body Polishing – ₹1,500–₹2,500" />
+                  <label for="svc_body_polish">Body Polishing – ₹1,500–₹2,500</label>
+                </div>
+                <!-- Technical -->
+                <div class="checkbox-item" data-category="technical">
+                  <input type="checkbox" id="svc_spa" value="Spa – ₹650" />
+                  <label for="svc_spa">Spa – ₹650</label>
+                </div>
+                <div class="checkbox-item" data-category="technical">
+                  <input type="checkbox" id="svc_keratin" value="Keratin – ₹350" />
+                  <label for="svc_keratin">Keratin – ₹350</label>
+                </div>
+                <div class="checkbox-item" data-category="technical">
+                  <input type="checkbox" id="svc_heena" value="Heena – ₹300" />
+                  <label for="svc_heena">Heena – ₹300</label>
+                </div>
+                <div class="checkbox-item" data-category="technical">
+                  <input type="checkbox" id="svc_smoothing" value="Smoothing – ₹3,500" />
+                  <label for="svc_smoothing">Smoothing – ₹3,500</label>
+                </div>
+                <div class="checkbox-item" data-category="technical">
+                  <input type="checkbox" id="svc_straightening" value="Straightening – ₹3,500" />
+                  <label for="svc_straightening">Straightening – ₹3,500</label>
+                </div>
+                <div class="checkbox-item" data-category="technical">
+                  <input type="checkbox" id="svc_khair_spa" value="Korean Hair Spa – ₹1,500–₹3,000" />
+                  <label for="svc_khair_spa">Korean Hair Spa – ₹1,500–₹3,000</label>
+                </div>
+                <div class="checkbox-item" data-category="technical">
+                  <input type="checkbox" id="svc_foot_spa" value="Foot Spa – ₹1,500" />
+                  <label for="svc_foot_spa">Foot Spa – ₹1,500</label>
+                </div>
+                <!-- Fairness -->
+                <div class="checkbox-item" data-category="fairness">
+                  <input type="checkbox" id="svc_fair_herbal" value="Herbal – ₹250" />
+                  <label for="svc_fair_herbal">Herbal – ₹250</label>
+                </div>
+                <div class="checkbox-item" data-category="fairness">
+                  <input type="checkbox" id="svc_oxy" value="Oxy – ₹400" />
+                  <label for="svc_oxy">Oxy – ₹400</label>
+                </div>
+                <div class="checkbox-item" data-category="fairness">
+                  <input type="checkbox" id="svc_fair_gold" value="Gold – ₹350" />
+                  <label for="svc_fair_gold">Gold – ₹350</label>
+                </div>
+                <div class="checkbox-item" data-category="fairness">
+                  <input type="checkbox" id="svc_bleach_half" value="Bleach (Half) – ₹300" />
+                  <label for="svc_bleach_half">Bleach (Half) – ₹300</label>
+                </div>
+                <div class="checkbox-item" data-category="fairness">
+                  <input type="checkbox" id="svc_bleach_full" value="Bleach (Full) – ₹400" />
+                  <label for="svc_bleach_full">Bleach (Full) – ₹400</label>
+                </div>
+                <div class="checkbox-item" data-category="fairness">
+                  <input type="checkbox" id="svc_hand_bleach" value="Hand Bleach – ₹300" />
+                  <label for="svc_hand_bleach">Hand Bleach – ₹300</label>
+                </div>
+                <div class="checkbox-item" data-category="fairness">
+                  <input type="checkbox" id="svc_feet_bleach" value="Feet Bleach – ₹300" />
+                  <label for="svc_feet_bleach">Feet Bleach – ₹300</label>
+                </div>
+                <!-- Threading -->
+                <div class="checkbox-item" data-category="threading">
+                  <input type="checkbox" id="svc_eyebrow" value="Eyebrow – ₹30" />
+                  <label for="svc_eyebrow">Eyebrow – ₹30</label>
+                </div>
+                <div class="checkbox-item" data-category="threading">
+                  <input type="checkbox" id="svc_forehead" value="Forehead – ₹10" />
+                  <label for="svc_forehead">Forehead – ₹10</label>
+                </div>
+                <div class="checkbox-item" data-category="threading">
+                  <input type="checkbox" id="svc_upper_lip" value="Upper Lip – ₹10" />
+                  <label for="svc_upper_lip">Upper Lip – ₹10</label>
+                </div>
+                <div class="checkbox-item" data-category="threading">
+                  <input type="checkbox" id="svc_chin" value="Chin – ₹10" />
+                  <label for="svc_chin">Chin – ₹10</label>
+                </div>
+                <div class="checkbox-item" data-category="threading">
+                  <input type="checkbox" id="svc_full_face_thread" value="Full Face – ₹120" />
+                  <label for="svc_full_face_thread">Full Face – ₹120</label>
+                </div>
+                <!-- Waxing -->
+                <div class="checkbox-item" data-category="waxing">
+                  <input type="checkbox" id="svc_half_hand_wax" value="Half Hand Wax – ₹400" />
+                  <label for="svc_half_hand_wax">Half Hand Wax – ₹400</label>
+                </div>
+                <div class="checkbox-item" data-category="waxing">
+                  <input type="checkbox" id="svc_full_hand_wax" value="Full Hand Wax – ₹650" />
+                  <label for="svc_full_hand_wax">Full Hand Wax – ₹650</label>
+                </div>
+                <div class="checkbox-item" data-category="waxing">
+                  <input type="checkbox" id="svc_half_leg_wax" value="Half Leg Wax – ₹350–₹400" />
+                  <label for="svc_half_leg_wax">Half Leg Wax – ₹350–₹400</label>
+                </div>
+                <div class="checkbox-item" data-category="waxing">
+                  <input type="checkbox" id="svc_full_leg_wax" value="Full Leg Wax – ₹700–₹800" />
+                  <label for="svc_full_leg_wax">Full Leg Wax – ₹700–₹800</label>
+                </div>
+                <div class="checkbox-item" data-category="waxing">
+                  <input type="checkbox" id="svc_full_face_wax" value="Full Face Wax – ₹150–₹180" />
+                  <label for="svc_full_face_wax">Full Face Wax – ₹150–₹180</label>
+                </div>
+                <div class="checkbox-item" data-category="waxing">
+                  <input type="checkbox" id="svc_underarms_wax" value="Under Arms Wax – ₹100–₹120" />
+                  <label for="svc_underarms_wax">Under Arms Wax – ₹100–₹120</label>
+                </div>
+                <!-- Other -->
+                <div class="checkbox-item" data-category="other">
+                  <input type="checkbox" id="svc_pedicure" value="Pedicure – ₹500" />
+                  <label for="svc_pedicure">Pedicure – ₹500</label>
+                </div>
+                <div class="checkbox-item" data-category="other">
+                  <input type="checkbox" id="svc_manicure" value="Manicure – ₹200–₹400" />
+                  <label for="svc_manicure">Manicure – ₹200–₹400</label>
+                </div>
+                <div class="checkbox-item" data-category="other">
+                  <input type="checkbox" id="svc_ear_piercing" value="Ear Piercing – ₹300" />
+                  <label for="svc_ear_piercing">Ear Piercing – ₹300</label>
+                </div>
+                <div class="checkbox-item" data-category="other">
+                  <input type="checkbox" id="svc_nose_piercing" value="Nose Piercing – ₹200" />
+                  <label for="svc_nose_piercing">Nose Piercing – ₹200</label>
+                </div>
+                <div class="checkbox-item" data-category="other">
+                  <input type="checkbox" id="svc_tattoo" value="Tattoo – ₹1,000" />
+                  <label for="svc_tattoo">Tattoo – ₹1,000</label>
+                </div>
+                <!-- Makeover Packages -->
+                <div class="checkbox-item" data-category="packages">
+                  <input type="checkbox" id="svc_bridal_pkg" value="Bridal Package – ₹5,500–₹7,500" />
+                  <label for="svc_bridal_pkg">Bridal Package – ₹5,500–₹7,500</label>
+                </div>
+                <div class="checkbox-item" data-category="packages">
+                  <input type="checkbox" id="svc_bridal_makeover" value="Bridal Makeover – ₹12,000–₹20,000" />
+                  <label for="svc_bridal_makeover">Bridal Makeover – ₹12,000–₹20,000</label>
+                </div>
+                <div class="checkbox-item" data-category="packages">
+                  <input type="checkbox" id="svc_party_makeover" value="Party Makeover – ₹2,000–₹3,000" />
+                  <label for="svc_party_makeover">Party Makeover – ₹2,000–₹3,000</label>
                 </div>
               </div>
               <div class="checkbox-error" id="checkboxError">Please select at least one service.</div>
@@ -1387,7 +1247,7 @@
           </div>
         </div>
         <div class="about-badge-float">
-          <div class="about-badge-num">6+</div>
+          <div class="about-badge-num">50+</div>
           <div class="about-badge-label">Expert Services</div>
         </div>
       </div>
@@ -1587,189 +1447,6 @@
   💬
 </a>
 
-<!-- ══════════════════════════════════
-     JAVASCRIPT
-══════════════════════════════════ -->
-<script>
-  /* ─── NAVBAR SCROLL ─── */
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 30);
-  });
-
-  /* ─── MOBILE MENU ─── */
-  function toggleMenu() {
-    document.getElementById('mobile-menu').classList.toggle('open');
-  }
-  function closeMenu() {
-    document.getElementById('mobile-menu').classList.remove('open');
-  }
-
-  /* ─── DATE: min = tomorrow, plus validation ─── */
-  const dateInput = document.getElementById('date');
-  const dateError = document.getElementById('dateError');
-
-  // Set min to tomorrow
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const yyyy = tomorrow.getFullYear();
-  const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
-  const dd = String(tomorrow.getDate()).padStart(2, '0');
-  const minDate = yyyy + '-' + mm + '-' + dd;
-  dateInput.setAttribute('min', minDate);
-
-  // Also set default value to tomorrow for convenience
-  dateInput.value = minDate;
-
-  // Additional validation on blur to catch manual typing
-  dateInput.addEventListener('blur', function() {
-    const val = this.value;
-    if (val) {
-      const selected = new Date(val);
-      const today = new Date();
-      today.setHours(0,0,0,0);
-      if (selected <= today) {
-        dateError.classList.add('show');
-        this.style.borderColor = '#e74c3c';
-      } else {
-        dateError.classList.remove('show');
-        this.style.borderColor = '';
-      }
-    }
-  });
-
-  /* ─── FADE-UP ANIMATION ─── */
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-  /* ─── BOOKING FORM SUBMIT ─── */
-  const form = document.getElementById('bookingForm');
-  const successMsg = document.getElementById('success-msg');
-  const successDetails = document.getElementById('success-details');
-  const btnLabel = document.getElementById('btn-label');
-  const checkboxError = document.getElementById('checkboxError');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    // ── 1. Validate checkboxes ──
-    const checkboxes = document.querySelectorAll('.checkbox-item input[type="checkbox"]');
-    const checked = Array.from(checkboxes).filter(cb => cb.checked);
-    if (checked.length === 0) {
-      checkboxError.classList.add('show');
-      // scroll to error
-      document.querySelector('.service-checkbox-group').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    } else {
-      checkboxError.classList.remove('show');
-    }
-
-    // ── 2. Validate date (future) ──
-    const dateVal = dateInput.value;
-    if (dateVal) {
-      const selected = new Date(dateVal);
-      const today = new Date();
-      today.setHours(0,0,0,0);
-      if (selected <= today) {
-        dateError.classList.add('show');
-        dateInput.style.borderColor = '#e74c3c';
-        dateInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      } else {
-        dateError.classList.remove('show');
-        dateInput.style.borderColor = '';
-      }
-    }
-
-    /* Basic validation for other fields */
-    const fname   = document.getElementById('fname').value.trim();
-    const phone   = document.getElementById('phone').value.trim();
-    const time    = document.getElementById('time').value;
-
-    if (!fname || !phone || !time) {
-      alert('Please fill in all required fields.');
-      return;
-    }
-    if (!/^[6-9]\d{9}$/.test(phone)) {
-      alert('Please enter a valid 10-digit Indian mobile number.');
-      return;
-    }
-
-    btnLabel.textContent = '⏳ Submitting…';
-
-    const email = document.getElementById('email').value.trim();
-    const note  = document.getElementById('note').value.trim();
-    const formattedDate = new Date(dateVal).toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
-
-    // ── Build service string (comma-separated) ──
-    const serviceList = checked.map(cb => cb.value).join(', ');
-
-    /* ── Email via FormSubmit.co ── */
-    const formData = new FormData();
-    formData.append('Name', fname);
-    formData.append('Phone', phone);
-    formData.append('Email', email || 'Not provided');
-    formData.append('Service', serviceList);
-    formData.append('Date', formattedDate);
-    formData.append('Time', time);
-    formData.append('Special Requests', note || 'None');
-    formData.append('_subject', `New Booking from ${fname} – Mohini's Salon`);
-    formData.append('_captcha', 'false');
-    formData.append('_template', 'table');
-
-    /* ── Google Sheets Integration ── */
-    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxS_EKj6DO5a2LwMKth2mklEzAz4gCy--jzSKIRyqtFxyC8_l0XyAXrhpCYR0q3gQidjw/exec';
-
-    let submitted = false;
-
-    /* Send to Email (FormSubmit) */
-    try {
-      const res = await fetch('https://formsubmit.co/arnabrupam2001@gmail.com', {
-        method: 'POST',
-        body: formData
-      });
-      if (res.ok) submitted = true;
-    } catch (_) {}
-
-    /* Send to Google Sheets */
-    try {
-      await fetch(GOOGLE_SHEET_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          fname, 
-          phone, 
-          email: email || 'Not provided', 
-          service: serviceList, 
-          date: formattedDate, 
-          time, 
-          note: note || 'None' 
-        })
-      });
-      submitted = true;
-    } catch (_) {}
-
-    /* Show success message */
-    successDetails.textContent = `Thank you, ${fname}! Your appointment for ${serviceList} on ${formattedDate} at ${time} has been received.`;
-    form.style.display = 'none';
-    successMsg.style.display = 'block';
-
-    /* Save to localStorage as backup */
-    const bookings = JSON.parse(localStorage.getItem('mohini_bookings') || '[]');
-    bookings.push({ fname, phone, email, service: serviceList, date: formattedDate, time, note, submittedAt: new Date().toISOString() });
-    localStorage.setItem('mohini_bookings', JSON.stringify(bookings));
-
-    btnLabel.textContent = '✦ Confirm My Appointment';
-  });
-</script>
-
+<script src="js/script.js"></script>
 </body>
 </html>
